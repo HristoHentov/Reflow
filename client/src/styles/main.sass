@@ -1,20 +1,18 @@
 @use "sass:meta"
-@use '_colors.sass'
 
 /************************** APP **************************/
-#stage
-	position: fixed
-	top: 0
-	left: 0
-	overflow: hidden
-
-#root
+#reflow, #root
 	width: 100%
 	height: 100%
 
+#root
+	display: flex
+	flex-direction: column
+
 .viewer
 	width: 100%
-	height: calc(100% - 44px)
+	flex: 1
+	min-height: 0
 	position: relative
 	overflow: hidden
 
@@ -22,10 +20,8 @@
 		pointer-events: none
 
 /************************** IMPORTS **************************/
-//Colors
-
-//Fonts
-@include meta.load-css('_fonts.sass')
+//Theme
+@include meta.load-css('_theme.sass')
 
 //Animations
 @include meta.load-css('_animations.sass')

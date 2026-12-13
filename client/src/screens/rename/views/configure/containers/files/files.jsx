@@ -6,121 +6,82 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
-//Shared
-import VirtualizedList from '@/shared/virtualized-list';
-import Search from '@/shared/search-bar';
+//Virtual list: only the visible rows are drawn, so big folders stay fast
+import { List } from 'react-virtualized';
+import AutoSize from '@/shared/auto-size.jsx';
 
 //Components
-import DropArea from './components/dropArea.jsx';
 import File from './components/file.jsx';
 import Loader from './components/loader.jsx';
 import Sorts from './components/sorts.jsx';
 
 //Actions
-import * as alert_actions from '@/shared/notifications/alert/actions';
-import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
 import * as files_actions from './actions';
-import * as progress_actions from '@/shared/progress/actions';
-import * as tags_actions from '@/screens/rename/views/configure/containers/tags/actions';
 
-//Reflow API
-import APIController from '@/lib/reflow';
+const ROW_HEIGHT = 26;
 
+// Middle pane: every file with its current and new name. Fills whatever space the window gives it.
 class Files extends React.Component {
 	constructor() {
 		super();
-		this.state = { keyword: '', vListConfig: { width: 700, height: 350, rowHeight: 50 } };
-		this.reflow = new APIController();
+		this.state = { keyword: '' };
 	}
 
-	renderFiles = (files, render) => {
+	searchFiles = evt => this.setState({ keyword: evt.target.value });
+
+	renderRow = (files, { index, key, style }) => {
+		const file = files[index];
 		return (
-			<div key={render.key} style={render.style}>
+			<div key={key} style={style}>
 				<File
-					isSelected={files[render.index].isSelected}
-					id={files[render.index].id}
-					newName={files[render.index].newName}
-					originalName={files[render.index].originalName}
-					size={files[render.index].size}
-					type={files[render.index].type}
-					toggleIsSelected={this.toggleIsSelected}
+					id={file.id}
+					isSelected={file.isSelected}
+					newName={file.newName}
+					originalName={file.originalName}
+					size={file.size}
+					type={file.type}
+					toggleIsSelected={this.props.actions.files.toggleIsSelected}
 				/>
 			</div>
 		);
 	};
 
-	searchFiles = evt => {
-		this.setState({ keyword: evt.target.value });
-	};
-
-	toggleIsSelected = key => {
-		this.props.actions.files.toggleIsSelected(key);
-	};
-
-	filterFiles = (files, keyword) => {
-		return files.filter(file => (file.originalName.toLowerCase().indexOf(keyword.toLowerCase()) === 0 ? true : false));
-	};
-
-	updateAttributeStructure = async () => {
-		try {
-			this.props.actions.files.updateLoader(true, 'Updating the preview...');
-			await this.reflow.updateTagsStructure([
-				...this.props.store.attributes.data.map(tag => {
-					let optionsInToObject = {};
-					tag.options.forEach(option => {
-						optionsInToObject[option.props.name] = option.props.value;
-					});
-					return {
-						OrderId: tag.id,
-						TagType: tag.tagType,
-						Options: optionsInToObject,
-					};
-				}),
-			]);
-			const updatedFiles = await this.reflow.fetchFiles();
-			const count = await this.reflow.fetchFilesCount();
-			this.props.actions.files.load(updatedFiles);
-			this.props.actions.files.setCount(count);
-			this.props.actions.files.updateLoader(false, 'Loading...');
-		} catch (err) {
-			console.error(err);
-			// Re-enable the screen; it is disabled while the preview updates.
-			this.props.actions.files.updateLoader(false, 'Loading...');
-			this.props.actions.alert.openAlert(
-				'Reflow couldn\'t update the preview',
-				'Please try again. If it keeps happening, restart Reflow.',
-				[{ label: 'OK', action: false }],
-				err
-			);
-		}
-	};
-
 	render() {
-		const files = this.filterFiles(this.props.store.files.data, this.state.keyword);
+		const { data, loader, path } = this.props.store.files;
+		const keyword = this.state.keyword.toLowerCase();
+		const files = keyword ? data.filter(file => file.originalName.toLowerCase().includes(keyword)) : data;
 		return (
-			<div id='configure-files'>
-				<div id='configure-files-bar'>
-					<Search style='files' placeholder='Search by current name...' onChange={this.searchFiles} />
-					<div id='configure-filters'>Filters</div>
+			<section id='configure-files' className='pane'>
+				<div className='files-toolbar'>
+					<div className='files-path' title={path}>
+						<i className='material-icons'>folder</i>
+						<span>{path || 'Files'}</span>
+					</div>
+					<div className='pane-search'>
+						<i className='material-icons'>search</i>
+						<input type='text' placeholder='Search files' onChange={this.searchFiles} />
+					</div>
 				</div>
 				<Sorts sortFiles={this.props.actions.files.sort} />
-				{this.props.store.files.loader.isLoading ? (
-					<Loader message={this.props.store.files.loader.message} />
-				) : (
-					<VirtualizedList
-						width={this.state.vListConfig.width}
-						height={this.state.vListConfig.height}
-						rowCount={files.length}
-						rowHeight={this.state.vListConfig.rowHeight}
-						renderer={this.renderFiles.bind(this, files)}
-					/>
-				)}
-				<DropArea
-					actions={this.props.actions}
-					store={this.props.store}
-					updateAttributeStructure={this.updateAttributeStructure}
-				/>
-			</div>
+				<div className='files-body'>
+					{loader.isLoading && <Loader message={loader.message} />}
+					<AutoSize>
+						{({ width, height }) => (
+							<List
+								className='files-list'
+								width={width}
+								height={height}
+								rowCount={files.length}
+								rowHeight={ROW_HEIGHT}
+								rowRenderer={params => this.renderRow(files, params)}
+								// Redraw the rows when the names change, not only when the count does
+								data={data}
+								noRowsRenderer={() => <div className='files-empty'>No files match your search.</div>}
+							/>
+						)}
+					</AutoSize>
+				</div>
+			</section>
 		);
 	}
 }
@@ -131,17 +92,13 @@ Files.propTypes = {
 };
 
 const mapStateToProps = state => {
-	return { store: { files: state.rename.files, attributes: state.rename.attributes } };
+	return { store: { files: state.rename.files } };
 };
 
 const mapDispatchToProps = dispatch => {
 	return {
 		actions: {
-			alert: bindActionCreators(alert_actions, dispatch),
-			attributes: bindActionCreators(attributes_actions, dispatch),
 			files: bindActionCreators(files_actions, dispatch),
-			progress: bindActionCreators(progress_actions, dispatch),
-			tags: bindActionCreators(tags_actions, dispatch),
 		},
 	};
 };

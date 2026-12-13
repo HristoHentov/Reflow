@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
+import { prettyName } from '../../../rules.js';
+
 class TextArea extends React.Component {
 	constructor(props) {
 		super();
@@ -21,7 +23,7 @@ class TextArea extends React.Component {
 	render() {
 		return (
 			<div className='option textarea'>
-				<div className='input-name'>{this.props.name}</div>
+				<div className='input-name'>{prettyName(this.props.name)}</div>
 				<textarea className='input-textarea' onChange={this.handleChange} value={this.state.value} />
 			</div>
 		);

@@ -2,77 +2,42 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
-//Components
-import Sort from './sort.jsx';
+const COLUMNS = [
+	{ key: 'select', label: '', field: 'isSelected', type: 'boolean' },
+	{ key: 'type', label: 'Type', field: 'type', type: 'string' },
+	{ key: 'original', label: 'Current name', field: 'originalName', type: 'string' },
+	{ key: 'new', label: 'New name', field: 'newName', type: 'string' },
+	{ key: 'size', label: 'Size', field: 'size', type: 'string' },
+];
 
-class Sorts extends React.Component {
-	constructor() {
-		super();
-		this.state = {
-			sort: {
-				select: { isActive: false, isSortDown: true, field: { name: 'isSelected', type: 'boolean' } },
-				type: { isActive: false, isSortDown: true, field: { name: 'type', type: 'string' } },
-				original: { isActive: true, isSortDown: true, field: { name: 'originalName', type: 'string' } },
-				new: { isActive: false, isSortDown: true, field: { name: 'newName', type: 'string' } },
-				size: { isActive: false, isSortDown: true, field: { name: 'size', type: 'string' } },
-			},
-			active: 'original',
-		};
-	}
+// Column headers of the file list. Click one to sort by it, click again to reverse.
+const Sorts = ({ sortFiles }) => {
+	const [sort, setSort] = React.useState({ key: null, down: true });
 
-	sortAnimation = sortTypeName => {
-		if (this.state.active === sortTypeName) {
-			this.setState({
-				...this.state,
-				sort: {
-					...this.state.sort,
-					[sortTypeName]: {
-						isActive: true,
-						isSortDown: !this.state.sort[sortTypeName].isSortDown,
-						field: { ...this.state.sort[sortTypeName].field },
-					},
-				},
-			});
-		} else {
-			this.setState({
-				sort: {
-					...this.state.sort,
-					[this.state.active]: {
-						active: false,
-						isSortDown: true,
-						field: { ...this.state.sort[this.state.active].field },
-					},
-					[sortTypeName]: { isActive: true, isSortDown: true, field: { ...this.state.sort[sortTypeName].field } },
-				},
-				active: sortTypeName,
-			});
-		}
+	const onSort = column => {
+		const down = sort.key === column.key ? !sort.down : true;
+		sortFiles(column.type, down ? 'down' : 'up', column.field);
+		setSort({ key: column.key, down });
 	};
 
-	sortFiles = sortTypeName => {
-		const sort = this.state.sort[sortTypeName];
-		const direction =
-			this.state.active === sortTypeName ? (sort.isSortDown ? 'up' : 'down') : sort.isSortDown ? 'down' : 'up';
-		this.props.sortFiles(sort.field.type, direction, sort.field.name);
-	};
-
-	onSort = sortTypeName => {
-		this.sortFiles(sortTypeName);
-		this.sortAnimation(sortTypeName);
-	};
-
-	render() {
-		return (
-			<div id='sort-list'>
-				<Sort name='select' config={this.state.sort['select']} onSort={this.onSort} />
-				<Sort name='type' config={this.state.sort['type']} onSort={this.onSort} />
-				<Sort name='original name' config={this.state.sort['original']} onSort={this.onSort} />
-				<Sort name='new name' config={this.state.sort['new']} onSort={this.onSort} />
-				<Sort name='size' config={this.state.sort['size']} onSort={this.onSort} />
-			</div>
-		);
-	}
-}
+	return (
+		<div className='file-row header'>
+			{COLUMNS.map(column => (
+				<div
+					key={column.key}
+					className={`cell ${column.key} ${sort.key === column.key ? 'sorted' : ''}`}
+					onClick={() => onSort(column)}
+				>
+					{column.key === 'new' && <span className='cell arrow' />}
+					{column.label}
+					{sort.key === column.key && column.label && (
+						<i className='material-icons'>{sort.down ? 'arrow_drop_down' : 'arrow_drop_up'}</i>
+					)}
+				</div>
+			))}
+		</div>
+	);
+};
 
 Sorts.propTypes = {
 	sortFiles: PropTypes.func.isRequired,

@@ -1,12 +1,93 @@
-@use "sass:meta"
-@use "@/styles/colors"
-
 #header-win32
+	position: relative
+	flex: none
 	width: 100%
-	height: 44px
-	background-color: colors.$black
+	height: 38px
+	background: var(--bg2)
+	border-bottom: 1px solid var(--line)
 
-	@include meta.load-css('styles/_button.sass')
-	@include meta.load-css('styles/_controls.sass')
-	@include meta.load-css('styles/_menu.sass')
-	@include meta.load-css('styles/_title.sass')
+	#title
+		position: absolute
+		left: 0
+		top: 0
+		height: 100%
+		display: flex
+		align-items: center
+		gap: 8px
+		padding-left: 12px
+		#logo
+			width: 16px
+			height: 16px
+			background: url('@/resources/icons/electron/icon.png') center / cover no-repeat
+		#status
+			color: var(--fg-hi)
+			font-weight: 600
+			font-size: 13px
+
+	#controls
+		position: absolute
+		top: 0
+		right: 0
+		height: 100%
+		display: flex
+
+	.control-button
+		width: 46px
+		height: 100%
+		display: flex
+		align-items: center
+		justify-content: center
+		cursor: pointer
+		&:hover
+			background: var(--bg3)
+		&.exit:hover
+			background: #c42b1c
+		.icon
+			position: relative
+			width: 10px
+			height: 10px
+		&.minimize .icon::before
+			content: ''
+			position: absolute
+			left: 0
+			top: 5px
+			width: 10px
+			height: 1px
+			background: var(--fg)
+		&.maximize .icon
+			border: 1px solid var(--fg)
+			border-radius: 1px
+		&.restore .icon
+			&::before, &::after
+				content: ''
+				position: absolute
+				width: 7px
+				height: 7px
+				border: 1px solid var(--fg)
+				border-radius: 1px
+			&::before
+				left: 3px
+				top: 0
+			&::after
+				left: 0
+				top: 3px
+				background: var(--bg2)
+		&.exit .icon
+			&::before, &::after
+				content: ''
+				position: absolute
+				left: -2px
+				top: 4.5px
+				width: 14px
+				height: 1px
+				background: var(--fg)
+			&::before
+				transform: rotate(45deg)
+			&::after
+				transform: rotate(-45deg)
+		&:hover .icon
+			border-color: var(--fg-hi)
+			&::before, &::after
+				border-color: var(--fg-hi)
+		&.exit:hover .icon::before, &.exit:hover .icon::after
+			background: #fff

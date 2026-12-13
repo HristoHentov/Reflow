@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
+import { prettyName } from '../../../rules.js';
+
 class Toggle extends React.Component {
 	constructor(props) {
 		super();
@@ -15,7 +17,7 @@ class Toggle extends React.Component {
 	render() {
 		return (
 			<div className='option toggle'>
-				<div className='input-name'>{this.props.name}</div>
+				<div className='input-name'>{prettyName(this.props.name)}</div>
 				<div className='input-toggle' onClick={this.handleClick}>
 					<span className={`input-toggle-on ${this.state.isToggleOn ? 'on' : 'off'}`}>YES</span>
 					<span className={`input-toggle-off ${this.state.isToggleOn ? 'on' : 'off'}`}>NO</span>

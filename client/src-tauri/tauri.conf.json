@@ -14,9 +14,9 @@
 			{
 				"title": "Reflow",
 				"width": 1280,
-				"height": 720,
-				"minWidth": 1280,
-				"minHeight": 720,
+				"height": 800,
+				"minWidth": 960,
+				"minHeight": 600,
 				"decorations": false,
 				"backgroundColor": "#141b23",
 				"center": true,

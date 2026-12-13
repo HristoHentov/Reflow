@@ -7,14 +7,14 @@ import { dragWindow } from '@/lib/bridge.js';
 
 //Components
 import Controls from './components/controls.jsx';
-import Menu from './components/menu.jsx';
+import Progress from '@/shared/progress';
 import Title from './components/title.jsx';
 
 const Header = ({ history }) => {
 	return (
 		<div id='header-win32' onMouseDown={dragWindow}>
 			<Title />
-			<Menu history={history} />
+			<Progress history={history} />
 			<Controls />
 		</div>
 	);

@@ -15,13 +15,12 @@ import TextArea from './components/textArea';
 import TextBox from './components/textBox';
 import Toggle from './components/toggle';
 
-//Actions
-import * as alert_actions from '@/shared/notifications/alert/actions';
-import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
-import * as files_actions from '@/screens/rename/views/configure/containers/files/actions';
+//Helpers
+import { optionsToObject, withPreview } from '../../preview.js';
+import { ruleInfo } from '../../rules.js';
 
-//Reflow API
-import APIController from '@/lib/reflow';
+//Actions
+import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
 
 class Options extends React.Component {
 	constructor() {
@@ -35,7 +34,6 @@ class Options extends React.Component {
 			TextBox,
 			Toggle,
 		};
-		this.reflow = new APIController();
 	}
 
 	renderOptions = (data, attributeId) => {
@@ -73,52 +71,30 @@ class Options extends React.Component {
 		this.updateOptionsData(updatedOptions);
 	};
 
-	updateOptionsData = async updatedOptions => {
-		try {
-			this.props.actions.files.updateLoader(true, 'Updating the preview...');
-			let optionsInToObject = {};
-			updatedOptions.forEach(option => {
-				optionsInToObject[option.props.name] = option.props.value;
-			});
-			await this.reflow.updateTagsData({
+	updateOptionsData = updatedOptions =>
+		withPreview(api =>
+			api.updateTagsData({
 				OrderId: this.props.store.options.attributeId,
 				TagType: this.props.store.options.tagType,
-				Options: optionsInToObject,
-			});
-			const updatedFiles = await this.reflow.fetchFiles();
-			const count = await this.reflow.fetchFilesCount();
-			this.props.actions.files.load(updatedFiles);
-			this.props.actions.files.setCount(count);
-			this.props.actions.files.updateLoader(false, 'Loading...');
-		} catch (err) {
-			console.error(err);
-			// Re-enable the screen; it is disabled while the preview updates.
-			this.props.actions.files.updateLoader(false, 'Loading...');
-			this.props.actions.alert.openAlert(
-				'Reflow couldn\'t update the preview',
-				'Please try again. If it keeps happening, restart Reflow.',
-				[{ label: 'OK', action: false }],
-				err
-			);
-		}
-	};
-
-	getCurrentOptions = (data, attributeId) => {
-		if (data.length === 0) return <div className='initial-message'>Select a rule to change its settings</div>;
-		else return this.renderOptions(data, attributeId);
-	};
+				Options: optionsToObject(updatedOptions),
+			})
+		);
 
 	render() {
+		const { data, attributeId, name } = this.props.store.options;
 		return (
-			<div id='configure-options'>
-				<div id='configure-options-name'>{`${this.props.store.options.name} Options`}</div>
-				<div className='breaker' />
-				<div className='opitons'>
-					<div className='options-list'>
-						{this.getCurrentOptions(this.props.store.options.data, this.props.store.options.attributeId)}
-					</div>
+			<section id='configure-options' className='pane'>
+				<div className='section-title'>
+					{data.length ? `${ruleInfo(name).label} settings` : 'Settings'}
 				</div>
-			</div>
+				<div className='options-list'>
+					{data.length === 0 ? (
+						<p className='pane-hint'>Click a rule in the new name to change its settings.</p>
+					) : (
+						this.renderOptions(data, attributeId)
+					)}
+				</div>
+			</section>
 		);
 	}
 }
@@ -135,9 +111,7 @@ const mapStateToProps = state => {
 const mapDispatchToProps = dispatch => {
 	return {
 		actions: {
-			alert: bindActionCreators(alert_actions, dispatch),
 			attributes: bindActionCreators(attributes_actions, dispatch),
-			files: bindActionCreators(files_actions, dispatch),
 		},
 	};
 };

@@ -10,7 +10,6 @@ import { bindActionCreators } from 'redux';
 
 //Shared
 import { createRefCache } from '@/lib/router.jsx';
-import Progress from '@/shared/progress';
 
 //Views
 import Browse from '@/screens/rename/views/browse';
@@ -59,7 +58,6 @@ class Rename extends React.Component {
 						</div>
 					</CSSTransition>
 				</TransitionGroup>
-				<Progress history={history} />
 			</div>
 		);
 	}

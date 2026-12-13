@@ -183,13 +183,10 @@ class Settings extends React.Component {
 									<span className='edit-option'>Change</span>
 								</div>
 							</div>
-							<div className='next-to-finalize'>
-								<div className='next-button' onClick={this.handleFinalize}>
-									<i className='material-icons'>keyboard_arrow_down</i>
-									<h2>Rename files</h2>
-									<i className='material-icons'>keyboard_arrow_down</i>
-								</div>
-							</div>
+							<button type='button' className='btn primary rename-now' onClick={this.handleFinalize}>
+								<i className='material-icons'>drive_file_rename_outline</i>
+								Rename files
+							</button>
 						</div>
 					</Panel>
 				</div>

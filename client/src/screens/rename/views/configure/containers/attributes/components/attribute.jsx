@@ -2,77 +2,82 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
-class Attribute extends React.Component {
-	constructor() {
-		super();
-		this.state = { stage: 'intial' };
-	}
+// A short summary of a rule's settings, shown under its name: "_trip", "from 1".
+const summarize = options => {
+	const parts = [];
+	options.forEach(option => {
+		const { name, value } = option.props;
+		if ((option.type === 'TextBox' || option.type === 'TextArea') && value) parts.push(`"${value}"`);
+		else if (option.type === 'NumericBox' && /start/i.test(name)) parts.push(`from ${value}`);
+		else if (option.type === 'List' && value) parts.push(value);
+	});
+	return parts.join(' · ');
+};
 
-	componentDidMount() {
-		this._isMounted = true;
-	}
-
-	componentWillUnmount() {
-		this._isMounted = false;
-	}
-
-	handleDragStart = evt => {
-		this.setState({ stage: 'dragging' });
-		evt.dataTransfer.setData('text', evt.target.dataset.id);
-		this.props.showDragArea();
+const Attribute = props => {
+	const summary = summarize(props.options);
+	const stop = handler => evt => {
+		evt.stopPropagation();
+		handler();
 	};
-
-	endDragAndDrop = () => {
-		if (this._isMounted) this.setState({ stage: 'initial' });
-		this.props.hideDragArea();
-	};
-
-	handleDragEnd = evt => {
-		if (this.props.hasAttributeBeenDropped) {
-			setTimeout(() => {
-				this.endDragAndDrop();
-			}, 500);
-		} else {
-			this.endDragAndDrop();
-		}
-		this.props.updateAttributeHasBeenDropped(false);
-		evt.preventDefault();
-	};
-
-	handleClick = () => {
-		this.props.showOptions(this.props.id, this.props.name, this.props.tagType, this.props.options);
-		this.props.updateActiveId(this.props.id);
-	};
-
-	render() {
-		return (
+	return (
+		<>
+			<span className={`wire ${props.isDropTarget ? 'drop' : ''}`} />
 			<div
-				className={`attribute ${this.state.stage} ${this.props.isActive && this.props.isOptions ? 'selected' : ''}`}
-				data-id={this.props.id}
-				draggable={true}
-				onDragStart={this.handleDragStart}
-				onDragEnd={this.handleDragEnd}
-				onClick={this.handleClick}
+				className={`node rule ${props.isActive ? 'selected' : ''} ${props.isDragging ? 'dragging' : ''} ${
+					props.isDropTarget ? 'drop-target' : ''
+				}`}
+				draggable
+				onClick={props.onSelect}
+				onDragStart={props.onDragStart}
+				onDragOver={props.onDragOver}
+				onDrop={props.onDrop}
+				onDragEnd={props.onDragEnd}
+				title='Click to change settings, drag to reorder'
 			>
-				{this.props.name}
+				<span className='node-index'>{props.index + 1}</span>
+				<i className='material-icons node-icon'>{props.info.icon}</i>
+				<span className='node-text'>
+					<span className='node-name'>{props.info.label}</span>
+					{summary && <span className='node-summary'>{summary}</span>}
+				</span>
+				<span className='node-actions'>
+					<button type='button' title='Move up' disabled={props.index === 0} onClick={stop(props.onMoveUp)}>
+						<i className='material-icons'>arrow_upward</i>
+					</button>
+					<button
+						type='button'
+						title='Move down'
+						disabled={props.index === props.count - 1}
+						onClick={stop(props.onMoveDown)}
+					>
+						<i className='material-icons'>arrow_downward</i>
+					</button>
+					<button type='button' title='Remove' className='remove' onClick={stop(props.onRemove)}>
+						<i className='material-icons'>close</i>
+					</button>
+				</span>
 			</div>
-		);
-	}
-}
+		</>
+	);
+};
 
 Attribute.propTypes = {
-	id: PropTypes.number.isRequired,
+	count: PropTypes.number.isRequired,
+	index: PropTypes.number.isRequired,
+	info: PropTypes.object.isRequired,
 	isActive: PropTypes.bool.isRequired,
-	isOptions: PropTypes.bool.isRequired,
-	hasAttributeBeenDropped: PropTypes.bool.isRequired,
-	hideDragArea: PropTypes.func.isRequired,
-	name: PropTypes.string.isRequired,
-	tagType: PropTypes.string.isRequired,
+	isDragging: PropTypes.bool.isRequired,
+	isDropTarget: PropTypes.bool.isRequired,
+	onDragEnd: PropTypes.func.isRequired,
+	onDragOver: PropTypes.func.isRequired,
+	onDragStart: PropTypes.func.isRequired,
+	onDrop: PropTypes.func.isRequired,
+	onMoveDown: PropTypes.func.isRequired,
+	onMoveUp: PropTypes.func.isRequired,
+	onRemove: PropTypes.func.isRequired,
+	onSelect: PropTypes.func.isRequired,
 	options: PropTypes.array.isRequired,
-	showDragArea: PropTypes.func.isRequired,
-	showOptions: PropTypes.func.isRequired,
-	updateActiveId: PropTypes.func.isRequired,
-	updateAttributeHasBeenDropped: PropTypes.func.isRequired,
 };
 
 export default Attribute;

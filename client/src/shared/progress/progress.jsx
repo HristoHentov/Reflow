@@ -7,8 +7,6 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
 //Components
-import Connector from './components/connector.jsx';
-import Frame from './components/frame.jsx';
 import Step from './components/step.jsx';
 
 //Actions
@@ -61,22 +59,14 @@ class Progress extends React.Component {
 	};
 
 	render() {
+		const { steps } = this.props.store.progress;
 		return (
-			<div id='progress'>
-				<Frame />
-				<Step config={this.props.store.progress.steps.browse} handleAction={this.browseAction} />
-				<Connector config={this.props.store.progress.connectors.browse_configure} />
-				<Step config={this.props.store.progress.steps.configure} handleAction={this.configureAction} />
-				<Connector config={this.props.store.progress.connectors.configure_settings} />
-				<Step config={this.props.store.progress.steps.settings} handleAction={this.settingsAction} />
-				<Connector config={this.props.store.progress.connectors.settings_finalize} />
-				<Step
-					config={this.props.store.progress.steps.finalize}
-					handleAction={() => {
-						return;
-					}}
-				/>
-			</div>
+			<nav id='progress'>
+				<Step config={steps.browse} label='Choose folder' handleAction={this.browseAction} />
+				<Step config={steps.configure} label='Build names' handleAction={this.configureAction} />
+				<Step config={steps.settings} label='Options' handleAction={this.settingsAction} />
+				<Step config={steps.finalize} label='Rename' handleAction={() => {}} />
+			</nav>
 		);
 	}
 }

@@ -20,6 +20,10 @@ see every new name before anything changes, and keep a backup if you want one.
 
 [**Features**](#-features) · [**Install**](#-install) · [**Usage**](#-usage) · [**Development**](#-development) · [**History**](#-history)
 
+<br/>
+
+<img src="docs/screenshots/configure.png" alt="Reflow: rules on the left, every file with its new name in the middle, and the new name built as a chain of rules on the right" width="900" />
+
 </div>
 
 ---
@@ -30,7 +34,7 @@ Renaming a folder full of photos, scans or downloads by hand is slow, and the us
 command lines that most people never want to touch. Reflow gives you a window instead:
 
 - 🧱 **Build a name from blocks.** Add a counter, keep part of the original name, add your own text, swap words.
-  Drag the blocks into the order you want.
+  Drag the blocks into the order you want, and see them as a connected chain.
 - 👀 **See it before it happens.** Every file shows its new name live as you change the blocks. Nothing is renamed
   until you press the button.
 - 🛟 **Safe by default.** Make a backup copy first, and pick what happens when a new name is already taken.
@@ -42,9 +46,9 @@ command lines that most people never want to touch. Reflow gives you a window in
 
 | Block | What it does |
 |---|---|
-| **Original Name** | Keeps the file's current name, or part of it |
-| **String** | Adds your own fixed text, such as `Holiday-` |
-| **Auto Increment** | Numbers the files: start value, step, and optional leading zeros (`001`, `002`, …) |
+| **Original name** | Keeps the file's current name, or part of it |
+| **Text** | Adds your own fixed text, such as `Holiday-` |
+| **Number** | Numbers the files: start value, step, and optional leading zeros (`001`, `002`, …) |
 | **Find & Replace** | Swaps one piece of text for another, optionally whole words only |
 | **Random** | Adds a random number or letters in a range you choose |
 
@@ -114,12 +118,23 @@ sudo apt install libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
 
 ## 🚀 Usage
 
-1. **Open a folder.** Reflow lists every file in it.
-2. **Add blocks.** Pick blocks from the list, fill in their options, and drag them into order. The new names update
-   as you go.
-3. **Check the preview.** Each row shows the old name next to the new one.
-4. **Rename.** Choose backup and "name already taken" options, then press rename. A progress bar shows how far it
-   has got.
+1. **Choose a folder.** Reflow lists every file in it.
+2. **Build the new name.** Click rules on the left to add them. They join up on the right as a chain, in order:
+   click one to change its settings, drag it or use the arrows to reorder, and remove it with ×. Every file's new
+   name updates as you go.
+3. **Pick the options.** Keep a backup copy or not, and what to do when a new name is already taken.
+4. **Rename.** A progress bar shows how far it has got, then **Show files** opens the folder.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/browse.png" alt="Step 1: choose a folder" /><br/><sub><b>1.</b> Choose a folder</sub></td>
+    <td width="50%"><img src="docs/screenshots/configure.png" alt="Step 2: build the new name from rules" /><br/><sub><b>2.</b> Build the new name and check every file</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/options.png" alt="Step 3: options" /><br/><sub><b>3.</b> Check the options</sub></td>
+    <td width="50%"><img src="docs/screenshots/done.png" alt="Step 4: done" /><br/><sub><b>4.</b> Rename, then open the folder</sub></td>
+  </tr>
+</table>
 
 ## 🛠 Development
 

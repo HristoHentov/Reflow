@@ -16,66 +16,71 @@ import Tags from './containers/tags';
 import * as alert_actions from '@/shared/notifications/alert/actions';
 import * as progress_actions from '@/shared/progress/actions';
 
+// Three panes, like a desktop editor: rules to add on the left, the files and their
+// new names in the middle, and the name recipe with the selected rule's settings on the right.
 class Configure extends React.Component {
-	handleSettings = () => {
-		if (!this.props.store.progress.unsaved) {
-			this.props.actions.alert.openAlert(
-				'The file names haven\'t changed yet',
-				'Click a rule to add it to the new file names, then continue.',
-				[
-					{
-						label: 'OK',
-						action: false,
-					},
-				],
-				false
-			);
-			return;
-		}
-		let newNames = [];
-		for (let i = 0; i < this.props.store.files.count; i++)
-			newNames.push(`${this.props.store.files.data[i].newName}.${this.props.store.files.data[i].type}`);
-		if (this.props.store.files.count != new Set(newNames).size) {
-			this.props.actions.alert.openAlert(
-				'Some files would get the same name',
-				'Reflow will add a number to tell them apart, for example photo(1) and photo(2).',
-				[
-					{
-						label: 'Continue',
-						action: () => {
-							this.props.actions.progress.progressToSettings('up');
-							this.props.history.push('/app/rename/settings');
-						},
-					},
-					{
-						label: 'Go back',
-						action: false,
-					},
-				],
-				false
-			);
-			return;
-		}
+	goToSettings = () => {
 		this.props.actions.progress.progressToSettings('up');
 		this.props.history.push('/app/rename/settings');
 	};
 
+	handleSettings = () => {
+		if (!this.props.store.progress.unsaved) {
+			this.props.actions.alert.openAlert(
+				'The file names haven\'t changed yet',
+				'Add a rule from the list on the left, then continue.',
+				[{ label: 'OK', action: false }],
+				false
+			);
+			return;
+		}
+		const { data, count } = this.props.store.files;
+		const newNames = data.map(file => `${file.newName}.${file.type}`);
+		if (count != new Set(newNames).size) {
+			this.props.actions.alert.openAlert(
+				'Some files would get the same name',
+				'Reflow will add a number to tell them apart, for example photo(1) and photo(2).',
+				[
+					{ label: 'Continue', action: this.goToSettings },
+					{ label: 'Go back', action: false },
+				],
+				false
+			);
+			return;
+		}
+		this.goToSettings();
+	};
+
 	render() {
+		const { data, count } = this.props.store.files;
+		const changed = data.filter(file => file.newName && file.newName !== file.originalName).length;
+		const rules = this.props.store.attributes.count;
 		return (
 			<div className='rename-child configure'>
-				<div className='viewer'>
-					<Files />
+				<div className='configure-grid'>
 					<Tags />
-					<Attributes />
-					<Options />
-					<div className='next-to-settings'>
-						<div className='next-button' onClick={this.handleSettings}>
-							<i className='material-icons'>keyboard_arrow_down</i>
-							<h2>Settings</h2>
-							<i className='material-icons'>keyboard_arrow_down</i>
-						</div>
-					</div>
+					<Files />
+					<aside className='configure-side'>
+						<Attributes />
+						<Options />
+					</aside>
 				</div>
+				<footer className='configure-footer'>
+					<span className='stat'>
+						<b>{count}</b> files
+					</span>
+					<span className='stat'>
+						<b>{changed}</b> will be renamed
+					</span>
+					<span className='stat'>
+						<b>{rules}</b> {rules === 1 ? 'rule' : 'rules'}
+					</span>
+					<span className='spacer' />
+					<button type='button' className='btn primary' onClick={this.handleSettings}>
+						Next: options
+						<i className='material-icons'>arrow_forward</i>
+					</button>
+				</footer>
 			</div>
 		);
 	}
@@ -88,7 +93,9 @@ Configure.propTypes = {
 };
 
 const mapStateToProps = state => {
-	return { store: { progress: state.rename.progress, files: state.rename.files } };
+	return {
+		store: { progress: state.rename.progress, files: state.rename.files, attributes: state.rename.attributes },
+	};
 };
 
 const mapDispatchToProps = dispatch => {

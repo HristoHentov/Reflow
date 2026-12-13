@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
+import { prettyName } from '../../../rules.js';
+
 class CheckBox extends React.Component {
 	constructor(props) {
 		super();
@@ -21,7 +23,7 @@ class CheckBox extends React.Component {
 					</div>
 					<input type='checkbox' defaultChecked={this.state.isChecked} />
 				</div>
-				<span className='input-name'>{this.props.name}</span>
+				<span className='input-name'>{prettyName(this.props.name)}</span>
 			</div>
 		);
 	}

@@ -1,0 +1,114 @@
+// Design tokens. Dark, dense desktop look in the style of differ.
+// Reflow's yellow stays as the one accent colour.
+:root
+	--bg: #1c2128
+	--bg2: #22272e
+	--bg3: #2d333b
+	--bg-hover: #2a3038
+	--line: #373e47
+	--line-hi: #444c56
+	--fg: #adbac7
+	--fg-hi: #cdd9e5
+	--dim: #768390
+	--accent: #ffbf00
+	--accent-fg: #1c1600
+	--accent-soft: rgba(255, 191, 0, 0.12)
+	--link: #539bf5
+	--ok: #57ab5a
+	--warn: #c69026
+	--err: #e5534b
+	--ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif
+	--mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace
+	--radius: 6px
+	--row: 26px
+	color-scheme: dark
+
+*
+	box-sizing: border-box
+
+// Shared controls
+.btn
+	display: inline-flex
+	align-items: center
+	gap: 6px
+	height: 26px
+	padding: 0 12px
+	background: var(--bg3)
+	border: 1px solid var(--line)
+	border-radius: var(--radius)
+	color: var(--fg)
+	font: 500 12px var(--ui)
+	cursor: pointer
+	white-space: nowrap
+	&:hover
+		color: var(--fg-hi)
+		border-color: var(--line-hi)
+	&.primary
+		background: var(--accent)
+		border-color: var(--accent)
+		color: var(--accent-fg)
+		&:hover
+			filter: brightness(1.08)
+	&.ghost
+		background: transparent
+		border-color: transparent
+		color: var(--dim)
+		&:hover
+			color: var(--fg-hi)
+			border-color: var(--line)
+	&.icon
+		width: 26px
+		padding: 0
+		justify-content: center
+	&:disabled
+		opacity: 0.45
+		pointer-events: none
+	.material-icons
+		font-size: 16px
+
+.section-title
+	height: 32px
+	display: flex
+	align-items: center
+	gap: 8px
+	padding: 0 10px
+	color: var(--dim)
+	font: 600 11px var(--ui)
+	letter-spacing: 0.06em
+	text-transform: uppercase
+	border-bottom: 1px solid var(--line)
+	flex: none
+	.count
+		margin-left: auto
+		font: 500 11px var(--mono)
+		letter-spacing: 0
+		text-transform: none
+
+.pill
+	display: inline-block
+	min-width: 38px
+	padding: 0 6px
+	border-radius: 4px
+	background: var(--bg3)
+	border: 1px solid var(--line)
+	color: var(--fg)
+	font: 600 10px/16px var(--mono)
+	text-align: center
+	text-transform: uppercase
+
+::-webkit-scrollbar
+	width: 10px
+	height: 10px
+::-webkit-scrollbar-thumb
+	background: var(--bg3)
+	border: 2px solid transparent
+	background-clip: padding-box
+	border-radius: 6px
+	&:hover
+		background-color: var(--line-hi)
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner
+	background: transparent
+
+@keyframes reflow-spin
+	to
+		transform: rotate(360deg)
