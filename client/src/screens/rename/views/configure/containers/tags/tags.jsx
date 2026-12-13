@@ -28,39 +28,8 @@ class Tags extends React.Component {
 	constructor(props) {
 		super(props);
 		this.state = { keyword: '', vListConfig: { width: 250, height: 150, rowHeight: 30 } };
-		this.smallVListQuery = window.matchMedia('(min-width: 1600px) and (min-height: 900px)');
-		this.bigVListQuery = window.matchMedia('(min-width: 1900px) and (min-height: 1000px)');
 		this.reflow = new APIController();
 	}
-
-	componentDidMount() {
-		this.smallVirtualizedListConfig(this.smallVListQuery);
-		this.smallVListQuery.addListener(this.smallVirtualizedListConfig);
-		this.bigVirtualizedListConfig(this.bigVListQuery);
-		this.bigVListQuery.addListener(this.bigVirtualizedListConfig);
-	}
-
-	componentWillUnmount() {
-		this.smallVListQuery.removeListener(this.smallVirtualizedListConfig);
-		this.bigVListQuery.removeListener(this.bigVirtualizedListConfig);
-	}
-
-	smallVirtualizedListConfig = config => {
-		if (config.matches) {
-			return;
-		}
-		this.setState({ vListConfig: { width: 250, height: 150, rowHeight: 30 } });
-	};
-
-	bigVirtualizedListConfig = config => {
-		if (config.matches) {
-			this.setState({ vListConfig: { width: 300, height: 245, rowHeight: 35 } });
-			return;
-		}
-		if (window.innerWidth < 1600 || window.innerHeight < 900)
-			this.setState({ vListConfig: { width: 250, height: 150, rowHeight: 30 } });
-		else this.setState({ vListConfig: { width: 300, height: 210, rowHeight: 35 } });
-	};
 
 	renderTags = (tags, render) => {
 		return (
@@ -94,12 +63,14 @@ class Tags extends React.Component {
 			// 		Filtered: file.isSelected,
 			// 	}))
 			// );
+			// The new rule's position; read it now, before the store changes.
+			const attributeId = this.props.store.attributes.count;
 			let optionsInToObject = {};
 			options.forEach(option => {
 				optionsInToObject[option.props.name] = option.props.value;
 			});
 			await this.reflow.applyTagToFiles({
-				OrderId: this.props.store.attributes.count,
+				OrderId: attributeId,
 				TagType: tagType,
 				Options: optionsInToObject,
 			});
@@ -110,7 +81,7 @@ class Tags extends React.Component {
 			this.props.actions.attributes.applyAttribute(tagId, tagType, name, options);
 			this.props.actions.progress.setUnsavedData();
 			this.props.actions.tags.addToTagCount(tagId);
-			this.props.actions.options.updateOptions(this.props.store.attributes.count - 1, name, tagType, options);
+			this.props.actions.options.updateOptions(attributeId, name, tagType, options);
 			this.props.actions.files.updateLoader(false, 'Loading...');
 		} catch (err) {
 			console.error(err);

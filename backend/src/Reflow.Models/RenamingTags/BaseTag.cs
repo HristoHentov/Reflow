@@ -13,5 +13,13 @@ namespace Reflow.Models.RenamingTags
 
         public string TagType { get; }
         public abstract string Render(string fileName, IDictionary<string, ReflowFile> files);
+
+        /// <summary>
+        /// Called once before names are built for a set of files.
+        /// Tags that keep state between files (like a counter) reset it here.
+        /// </summary>
+        public virtual void BeginResolve()
+        {
+        }
     }
 }

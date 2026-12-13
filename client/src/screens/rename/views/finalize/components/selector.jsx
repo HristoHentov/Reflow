@@ -1,5 +1,4 @@
 //React modules
-import MediaQuery from 'react-responsive';
 import PropTypes from 'prop-types';
 import React from 'react';
 
@@ -15,16 +14,6 @@ const Selector = ({ handleOpenInFolder, open }) => {
 					fill='transparent'
 					strokeDasharray='973.89'
 				/>
-				<MediaQuery query='(min-width: 1600px) and (min-height: 900px)'>
-					<circle
-						className={`circle-open-in-folder ${open ? 'open' : ''}`}
-						r='180'
-						cx='215'
-						cy='215'
-						fill='transparent'
-						strokeDasharray='1130.97'
-					/>
-				</MediaQuery>
 			</svg>
 
 			<div className={`folder-button ${open ? 'open' : ''}`} onClick={handleOpenInFolder}>

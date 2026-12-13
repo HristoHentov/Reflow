@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch or PR cancels the older run, so stale runs
+# don't hold the runner queue.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend:
     name: Backend (.NET 10) on ${{ matrix.os }}
@@ -28,7 +34,7 @@ jobs:
           global-json-file: backend/global.json
       - run: dotnet restore Reflow.sln
       - run: dotnet build Reflow.sln --configuration Release --no-restore
-      - run: dotnet test Reflow.sln --configuration Release --no-build --verbosity normal
+      - run: dotnet test Reflow.sln --configuration Release --no-build --verbosity normal --blame-hang-timeout 5m
 
   # The Tauri job turns on by
   # itself once client/src-tauri/Cargo.toml exists, so there is nothing to flip.
