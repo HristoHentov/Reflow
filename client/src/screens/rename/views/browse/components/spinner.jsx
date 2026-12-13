@@ -1,5 +1,4 @@
 //React modules
-import MediaQuery from 'react-responsive';
 import PropTypes from 'prop-types';
 import React from 'react';
 
@@ -15,17 +14,6 @@ const Spinner = ({ isSpinning }) => {
 				fill='transparent'
 				strokeDasharray='973.89'
 			/>
-			<MediaQuery query='(min-width: 1600px) and (min-height: 880px)'>
-				<circle className='background' r='180' cx='215' cy='215' fill='transparent' strokeDasharray='1130.97' />
-				<circle
-					className={`loader ${isSpinning ? 'active' : ''}`}
-					r='180'
-					cx='215'
-					cy='215'
-					fill='transparent'
-					strokeDasharray='1130.97'
-				/>
-			</MediaQuery>
 		</svg>
 	);
 };

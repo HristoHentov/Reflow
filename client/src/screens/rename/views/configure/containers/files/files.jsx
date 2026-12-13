@@ -30,40 +30,8 @@ class Files extends React.Component {
 	constructor() {
 		super();
 		this.state = { keyword: '', vListConfig: { width: 700, height: 350, rowHeight: 50 } };
-		this.smallVListQuery = window.matchMedia('(min-width: 1600px) and (min-height: 900px)');
-		this.bigVListQuery = window.matchMedia('(min-width: 1900px) and (min-height: 1000px)');
 		this.reflow = new APIController();
 	}
-
-	componentDidMount() {
-		this.smallVirtualizedListConfig(this.smallVListQuery);
-		this.smallVListQuery.addListener(this.smallVirtualizedListConfig);
-		this.bigVirtualizedListConfig(this.bigVListQuery);
-		this.bigVListQuery.addListener(this.bigVirtualizedListConfig);
-	}
-
-	componentWillUnmount() {
-		this.smallVListQuery.removeListener(this.smallVirtualizedListConfig);
-		this.bigVListQuery.removeListener(this.bigVirtualizedListConfig);
-	}
-
-	smallVirtualizedListConfig = config => {
-		if (config.matches) {
-			this.setState({ vListConfig: { width: 880, height: 420, rowHeight: 60 } });
-			return;
-		}
-		this.setState({ vListConfig: { width: 700, height: 350, rowHeight: 50 } });
-	};
-
-	bigVirtualizedListConfig = config => {
-		if (config.matches) {
-			this.setState({ vListConfig: { width: 1050, height: 540, rowHeight: 60 } });
-			return;
-		}
-		if (window.innerWidth < 1600 || window.innerHeight < 900)
-			this.setState({ vListConfig: { width: 700, height: 350, rowHeight: 50 } });
-		else this.setState({ vListConfig: { width: 880, height: 420, rowHeight: 60 } });
-	};
 
 	renderFiles = (files, render) => {
 		return (

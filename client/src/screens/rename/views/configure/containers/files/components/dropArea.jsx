@@ -1,6 +1,7 @@
 //React modules
 import PropTypes from 'prop-types';
 import React from 'react';
+import { flushSync } from 'react-dom';
 
 //Components
 import DropDelete from './dropDelete.jsx';
@@ -12,22 +13,29 @@ class DropArea extends React.Component {
 		const attributeId = this.props.store.attributes.data[draggedID].id;
 		const tagId = this.props.store.attributes.data[draggedID].tagId;
 		setTimeout(() => {
-			if (this.props.store.attributes.count === 1) this.props.actions.progress.clearUnsavedData();
-			this.props.actions.attributes.deleteAttribute(attributeId);
-			this.props.actions.tags.subtractFromTagCount(tagId);
-			this.props.actions.attributes.updateIds();
+			// Apply the change before reading the rules back: React batches updates, so without
+			// flushSync the backend would be sent the rules as they were before the delete.
+			flushSync(() => {
+				if (this.props.store.attributes.count === 1) this.props.actions.progress.clearUnsavedData();
+				this.props.actions.attributes.deleteAttribute(attributeId);
+				this.props.actions.tags.subtractFromTagCount(tagId);
+				this.props.actions.attributes.updateIds();
+			});
 			this.props.updateAttributeStructure();
 		}, 500);
 	};
 
 	onDropMove = (draggedID, droppedID) => {
 		this.props.actions.attributes.attributeHasBeenDropped(true);
-		if (draggedID === droppedID) return;
+		if (droppedID === undefined || draggedID === droppedID) return;
 		const updatedAttributes = [...this.props.store.attributes.data];
 		updatedAttributes.splice(droppedID, 0, updatedAttributes.splice(draggedID, 1)[0]);
 		setTimeout(() => {
-			this.props.actions.attributes.update(updatedAttributes);
-			this.props.actions.attributes.updateIds();
+			// See onDropDelete: send the new order, not the old one.
+			flushSync(() => {
+				this.props.actions.attributes.update(updatedAttributes);
+				this.props.actions.attributes.updateIds();
+			});
 			this.props.updateAttributeStructure();
 		}, 500);
 	};

@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using Reflow.Models.RenamingTags;
 using System.Collections.Generic;
 using Reflow.Contract.Entity;
 using Reflow.Contract.DTO;
@@ -24,6 +26,10 @@ namespace Reflow.Models.Entity.Tag
         {
             var res = new List<ReflowFile>();
             var sb = new StringBuilder();
+            foreach (var tag in Tags.OfType<BaseTag>())
+            {
+                tag.BeginResolve();
+            }
             foreach (var file in files)
             {
                 foreach (var tag in Tags)

@@ -42,11 +42,14 @@ namespace Reflow.Models.RenamingTags
 
 
 
+        // Start counting again for every new set of names (each preview and the final rename).
+        public override void BeginResolve()
+        {
+            _lastValue = this.StartFrom - Skip - 1;
+        }
+
         public override string Render(string fileName, IDictionary<string, ReflowFile> files)
         {
-            if (fileName == files.First().Key) // temp hack until new version of api
-                _lastValue = this.StartFrom - Skip - 1;
-
             _lastValue += Skip + 1;
 
 

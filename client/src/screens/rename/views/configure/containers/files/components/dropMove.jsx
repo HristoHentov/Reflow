@@ -24,7 +24,8 @@ class DropMove extends React.Component {
 
 	handleDrop = evt => {
 		this.setState({ stage: 'dropped' });
-		this.props.onDrop(evt.dataTransfer.getData('text'), evt.target.dataset.id);
+		// currentTarget: the drop can land on the label or icon inside the box
+		this.props.onDrop(evt.dataTransfer.getData('text'), evt.currentTarget.dataset.id);
 		setTimeout(() => {
 			this.setState({ stage: 'initial' });
 		}, 500);
