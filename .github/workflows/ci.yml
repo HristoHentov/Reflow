@@ -29,11 +29,26 @@ jobs:
       - run: dotnet build Reflow.sln --configuration Release --no-restore
       - run: dotnet test Reflow.sln --configuration Release --no-build --verbosity normal
 
-  # The client is moving from Electron to Tauri. This job turns on by itself
-  # once client/src-tauri/Cargo.toml exists, so there is nothing to flip.
+  # The client is moving from Electron to Tauri. The Tauri job turns on by
+  # itself once client/src-tauri/Cargo.toml exists, so there is nothing to flip.
+  # (hashFiles() can't be used in a job-level `if`, hence this small job.)
+  detect-client:
+    name: Detect Tauri client
+    runs-on: ubuntu-latest
+    outputs:
+      tauri: ${{ steps.check.outputs.tauri }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: client
+      - id: check
+        run: |
+          if [ -f client/src-tauri/Cargo.toml ]; then echo "tauri=true" >> "$GITHUB_OUTPUT"; else echo "tauri=false" >> "$GITHUB_OUTPUT"; fi
+
   client-tauri:
     name: Client (Tauri) on ${{ matrix.os }}
-    if: ${{ hashFiles('client/src-tauri/Cargo.toml') != '' }}
+    needs: detect-client
+    if: ${{ needs.detect-client.outputs.tauri == 'true' }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
