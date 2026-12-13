@@ -1,5 +1,8 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .selector-label
-  background-color: map-get($blue, 'main')
+  background-color: map.get(colors.$blue, 'main')
   width: 100%
   height: 100%
   position: absolute
@@ -29,7 +32,7 @@
       width: 100%
       text-align: center
       font-size: 40px
-      color: $yellow
+      color: colors.$yellow
       padding-bottom: 5px
       
     .selector-label-label

@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .open-in-folder
 	position: absolute
 	top: 40%
@@ -9,7 +12,7 @@
 		height: 370px					
 
 	.circle-open-in-folder
-		stroke: map-get($blue, 'dark')
+		stroke: map.get(colors.$blue, 'dark')
 		stroke-width: 60px
 		stroke-dashoffset: 973.89
 		transition: 500ms all ease-in-out
@@ -18,7 +21,7 @@
 			stroke-dashoffset: 0
 
 	.folder-button
-		background-color: map-get($blue, 'main')
+		background-color: map.get(colors.$blue, 'main')
 		width: 250px
 		height: 250px
 		position: absolute
@@ -35,7 +38,7 @@
 			visibility: visible
 
 		&:hover
-			background-color: map-get($blue, 'light')
+			background-color: map.get(colors.$blue, 'light')
 
 		.folder-button-icon
 			position: absolute
@@ -47,7 +50,7 @@
 				width: 100%
 				text-align: center
 				font-size: 50px
-				color: $yellow
+				color: colors.$yellow
 				padding-bottom: 10px
 
 			.folder-button-label

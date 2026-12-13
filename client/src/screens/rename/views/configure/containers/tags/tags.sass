@@ -1,3 +1,4 @@
+@use "sass:meta"
 #configure-tags
   width: 250px
   height: 195px
@@ -5,7 +6,7 @@
   top: 0
   right: 0
 
-  @import './styles/tag.sass'
+  @include meta.load-css('styles/tag.sass')
 
 @media screen and (min-width: 1600px) and (min-height: 900px)
   #configure-tags

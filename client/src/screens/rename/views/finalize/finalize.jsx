@@ -6,8 +6,8 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
-//Electron modules
-const { shell } = require('electron').remote;
+//Desktop shell
+import { openFolder } from '@/lib/bridge.js';
 
 //Components
 import Folder from './components/folder.jsx';
@@ -15,16 +15,16 @@ import Progress from './components/progress.jsx';
 import Selector from './components/selector.jsx';
 
 //Actions
-import * as alert_actions from 'shared/notifications/alert/actions';
-import * as files_actions from 'screens/rename/views/configure/containers/files/actions';
-import * as attributes_actions from 'screens/rename/views/configure/containers/attributes/actions';
-import * as options_actions from 'screens/rename/views/configure/containers/options/actions';
-import * as progress_ctions from 'shared/progress/actions';
-import * as settings_actions from 'screens/rename/views/settings/actions';
-import * as tags_actions from 'screens/rename/views/configure/containers/tags/actions';
+import * as alert_actions from '@/shared/notifications/alert/actions';
+import * as files_actions from '@/screens/rename/views/configure/containers/files/actions';
+import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
+import * as options_actions from '@/screens/rename/views/configure/containers/options/actions';
+import * as progress_ctions from '@/shared/progress/actions';
+import * as settings_actions from '@/screens/rename/views/settings/actions';
+import * as tags_actions from '@/screens/rename/views/configure/containers/tags/actions';
 
 //Reflow API
-import APIController from 'lib/reflow';
+import APIController from '@/lib/reflow';
 
 class Settings extends React.Component {
 	constructor(props) {
@@ -76,14 +76,15 @@ class Settings extends React.Component {
 				RenameType: this.props.store.settings.location,
 			});
 		} catch (err) {
+			console.error(err);
 			if (this.progressInterval) clearInterval(this.progressInterval);
 			this.props.actions.alert.openAlert(
-				'There has been an error in renaming files',
+				'Some files couldn\'t be renamed',
+				'Check that the files aren\'t open in another program, then try again.',
 				[
 					{
-						label: 'Log Error',
-						action: err => {
-							console.log(err);
+						label: 'Start over',
+						action: () => {
 							this.clearRenameState();
 							this.props.actions.progress.progressToBrowse('down');
 							this.props.history.push('/app/rename/browse');
@@ -106,25 +107,24 @@ class Settings extends React.Component {
 
 	finishLoading = () => {
 		clearInterval(this.progressInterval);
-		this.setState({ ...this.state, loading: false });
+		this.setState({ loading: false });
 		this.loadedTimeout = setTimeout(() => {
-			this.setState({ ...this.state, loaded: true });
+			this.setState({ loaded: true });
 			this.openFolderTimeout = setTimeout(() => {
-				this.setState({ ...this.state, openFolder: true });
+				this.setState({ openFolder: true });
 				this.clearRenameState();
 			}, 100);
 		}, 350);
 	};
 
 	handleOpenInFolder = () => {
-		shell.openItem(this.openFolderLocation);
+		openFolder(this.openFolderLocation);
 	};
 
 	getProgress = () => {
 		this.progressInterval = setInterval(async () => {
 			try {
 				const progress = Math.floor((await this.reflow.getRenameProgress()) * 100);
-				console.log(progress);
 				if (progress >= 100) {
 					this.setProgress(100);
 					this.finishLoading();
@@ -132,17 +132,13 @@ class Settings extends React.Component {
 				}
 				this.setProgress(progress);
 			} catch (err) {
+				// Stop polling, otherwise the same alert would reopen every 50 ms.
+				clearInterval(this.progressInterval);
+				console.error(err);
 				this.props.actions.alert.openAlert(
-					'There has been an error in getting renaming progress',
-					'Please try again or log error.',
-					[
-						{
-							label: 'Log Error',
-							action: err => {
-								console.log(err);
-							},
-						},
-					],
+					'Reflow lost track of the renaming progress',
+					'Your files may still be renaming. Open the folder to check them.',
+					[{ label: 'OK', action: () => {} }],
 					err
 				);
 			}
@@ -152,30 +148,30 @@ class Settings extends React.Component {
 	setProgress = progress => {
 		switch (true) {
 		case progress >= 0 && progress < 20:
-			this.setState({ ...this.state, message: 'Preparing files...', progress });
+			this.setState({ message: 'Preparing files...', progress });
 			break;
 		case progress >= 20 && progress < 40:
-			this.setState({ ...this.state, message: 'Syncing files...', progress });
+			this.setState({ message: 'Working out the new names...', progress });
 			break;
 		case progress >= 40 && progress < 60:
-			this.setState({ ...this.state, message: 'Applying attributes...', progress });
+			this.setState({ message: 'Working out the new names...', progress });
 			break;
 		case progress >= 60 && progress < 100:
-			this.setState({ ...this.state, message: 'Renaming files...', progress });
+			this.setState({ message: 'Renaming files...', progress });
 			break;
 		case progress === 100:
-			this.setState({ ...this.state, message: 'Done, all files have been successfully renamed.', progress });
+			this.setState({ message: 'Done! Your files have been renamed.', progress });
 			break;
 		default:
-			this.setState({ ...this.state, message: 'Preparing files...', progress });
+			this.setState({ message: 'Preparing files...', progress });
 			break;
 		}
 	};
 
 	render() {
 		return (
-			<div class='rename-child finalize'>
-				<div class='renaming-container'>
+			<div className='rename-child finalize'>
+				<div className='renaming-container'>
 					{this.state.loaded ? (
 						<Selector handleOpenInFolder={this.handleOpenInFolder} open={this.state.openFolder} />
 					) : (

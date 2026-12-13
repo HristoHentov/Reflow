@@ -1,8 +1,9 @@
+@use "sass:meta"
 .finalize
 	.renaming-container
 		width: 100%
 		height: 100%
 	
-	@import './styles/folder.sass'
-	@import './styles/progress.sass'
-	@import './styles/selector.sass'
+	@include meta.load-css('styles/folder.sass')
+	@include meta.load-css('styles/progress.sass')
+	@include meta.load-css('styles/selector.sass')

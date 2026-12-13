@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 #configure-options
 	.option
 		&.droplist
@@ -14,7 +17,7 @@
 
 				.styled-header
 					position: relative
-					background-color: map-get($blue, 'dark')
+					background-color: map.get(colors.$blue, 'dark')
 					width: 150px
 					height: 24px
 					padding: 0 25px 0 10px
@@ -34,7 +37,7 @@
 						line-height: 24px
 						text-align: center
 						font-size: 20px
-						color: $yellow
+						color: colors.$yellow
 						pointer-events: none
 						transform-origin: center
 
@@ -48,9 +51,9 @@
 					position: absolute
 					top: 24px
 					left: 0
-					border-right: 2px solid map-get($blue, 'dark')
-					border-bottom: 2px solid map-get($blue, 'dark')
-					border-left: 2px solid map-get($blue, 'dark')
+					border-right: 2px solid map.get(colors.$blue, 'dark')
+					border-bottom: 2px solid map.get(colors.$blue, 'dark')
+					border-left: 2px solid map.get(colors.$blue, 'dark')
 					height: auto
 					list-style: none
 					padding: 0
@@ -65,7 +68,7 @@
 					.styled-option
 						width: 176px
 						height: 18px
-						background-color: map-get($blue, 'main')
+						background-color: map.get(colors.$blue, 'main')
 						padding-left: 5px
 						line-height: 18px
 						letter-spacing: 0.1em
@@ -75,11 +78,11 @@
 						cursor: pointer
 
 						&.selected
-							background-color: map-get($blue, 'dark')
-							color: $yellow
+							background-color: map.get(colors.$blue, 'dark')
+							color: colors.$yellow
 
 						&:hover
-							background-color: map-get($blue, 'dark')
+							background-color: map.get(colors.$blue, 'dark')
 
 @media screen and (min-width: 1600px) and (min-height: 900px)
 	#configure-options
@@ -104,9 +107,9 @@
 						width: 209px
 						position: absolute
 						top: 30px
-						border-right: 3px solid map-get($blue, 'dark')
-						border-bottom: 3px solid map-get($blue, 'dark')
-						border-left: 3px solid map-get($blue, 'dark')	
+						border-right: 3px solid map.get(colors.$blue, 'dark')
+						border-bottom: 3px solid map.get(colors.$blue, 'dark')
+						border-left: 3px solid map.get(colors.$blue, 'dark')	
 						.styled-option
 							width: 204px
 							height: 25px

@@ -20,9 +20,9 @@ class TextArea extends React.Component {
 
 	render() {
 		return (
-			<div class='option textarea'>
-				<div class='input-name'>{this.props.name}</div>
-				<textarea class='input-textarea' onChange={this.handleChange} value={this.state.value} />
+			<div className='option textarea'>
+				<div className='input-name'>{this.props.name}</div>
+				<textarea className='input-textarea' onChange={this.handleChange} value={this.state.value} />
 			</div>
 		);
 	}

@@ -1,3 +1,6 @@
+@use "sass:meta"
+@use '_colors.sass'
+
 /************************** APP **************************/
 .viewer
 	width: 100%
@@ -10,20 +13,19 @@
 
 /************************** IMPORTS **************************/
 //Colors
-@import './_colors.sass'
 
 //Fonts
-@import './_fonts.sass'
+@include meta.load-css('_fonts.sass')
 
 //Animations
-@import './_animations.sass'
+@include meta.load-css('_animations.sass')
 
 //Icons
-@import './_icons.sass'
+@include meta.load-css('_icons.sass')
 
 //Global
-@import './_body.sass'
+@include meta.load-css('_body.sass')
 
 //Components
-@import './_screens.sass'
-@import './_shared.sass'
+@include meta.load-css('_screens.sass')
+@include meta.load-css('_shared.sass')

@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .spinner
   width: 370px
   height: 370px
@@ -17,12 +20,12 @@
       transform: rotate(360deg)
 
   .background
-    stroke: map-get($blue, 'dark')
+    stroke: map.get(colors.$blue, 'dark')
     stroke-width: 60px
     stroke-dashoffset: 0
     
   .loader
-    stroke: $yellow
+    stroke: colors.$yellow
     stroke-width: 60px
     stroke-dashoffset: 973.89
 

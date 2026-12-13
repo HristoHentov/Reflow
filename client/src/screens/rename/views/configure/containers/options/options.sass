@@ -1,3 +1,7 @@
+@use "sass:map"
+@use "sass:meta"
+@use "@/styles/colors"
+
 #configure-options
 	width: 250px
 	height: auto
@@ -8,7 +12,7 @@
 	#configure-options-name
 		width: 250px
 		height: 40px
-		background-color: $black
+		background-color: colors.$black
 		letter-spacing: 0.1em
 		font-family: Esphimere
 		line-height: 40px
@@ -30,7 +34,7 @@
 			outline: 0
 
 		&::-webkit-scrollbar-thumb
-			background-color: map-get($blue, 'light')
+			background-color: map.get(colors.$blue, 'light')
 			border-radius: 30px
 
 		.options-list
@@ -48,7 +52,7 @@
 				letter-spacing: 0.1em
 				line-height: 180px
 				font-size: 12px
-				color: map-get($gray, 'light')
+				color: map.get(colors.$gray, 'light')
 				white-space: nowrap
 
 			.option-wrapper
@@ -62,13 +66,13 @@
 					font-size: 12px
 					color: #FFF
 
-@import './styles/checkBox.sass'
-@import './styles/checkList.sass'
-@import './styles/list.sass'
-@import './styles/numericBox.sass'
-@import './styles/textArea.sass'
-@import './styles/textBox.sass'
-@import './styles/toggle.sass'
+@include meta.load-css('styles/checkBox.sass')
+@include meta.load-css('styles/checkList.sass')
+@include meta.load-css('styles/list.sass')
+@include meta.load-css('styles/numericBox.sass')
+@include meta.load-css('styles/textArea.sass')
+@include meta.load-css('styles/textBox.sass')
+@include meta.load-css('styles/toggle.sass')
 
 @media screen and (min-width: 1600px) and (min-height: 900px)
 	#configure-options

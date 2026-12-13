@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .sort
   height: 100%
 
@@ -6,7 +9,7 @@
     height: 100%						
     font-family: Esphimere
     cursor: pointer
-    color: map-get($gray, 'light')
+    color: map.get(colors.$gray, 'light')
 
     &:hover
       color: #FFF
@@ -33,10 +36,10 @@
         line-height: 48px
 
       &.up
-        color: $yellow
+        color: colors.$yellow
 
       &.down
-        color: $yellow
+        color: colors.$yellow
         transform: rotate(180deg)
         transform-origin: 10px 23.5px
           

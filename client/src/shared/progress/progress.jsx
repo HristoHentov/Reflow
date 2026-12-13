@@ -12,23 +12,23 @@ import Frame from './components/frame.jsx';
 import Step from './components/step.jsx';
 
 //Actions
-import * as alert_actions from 'shared/notifications/alert/actions';
-import * as files_actions from 'screens/rename/views/configure/containers/files/actions';
-import * as attributes_actions from 'screens/rename/views/configure/containers/attributes/actions';
-import * as options_actions from 'screens/rename/views/configure/containers/options/actions';
+import * as alert_actions from '@/shared/notifications/alert/actions';
+import * as files_actions from '@/screens/rename/views/configure/containers/files/actions';
+import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
+import * as options_actions from '@/screens/rename/views/configure/containers/options/actions';
 import * as progress_ctions from './actions';
-import * as settings_actions from 'screens/rename/views/settings/actions';
-import * as tags_actions from 'screens/rename/views/configure/containers/tags/actions';
+import * as settings_actions from '@/screens/rename/views/settings/actions';
+import * as tags_actions from '@/screens/rename/views/configure/containers/tags/actions';
 
 class Progress extends React.Component {
 	browseAction = () => {
 		if (this.props.store.progress.unsaved) {
 			this.props.actions.alert.openAlert(
-				'All progress and configurations will be lost.',
-				'Are you sure you want to continute?',
+				'Start over?',
+				'Your files haven\'t been renamed yet. The rules you set up will be cleared.',
 				[
 					{
-						label: 'Continue',
+						label: 'Start over',
 						action: () => {
 							this.props.actions.files.clearData();
 							this.props.actions.tags.clearData();
@@ -40,7 +40,7 @@ class Progress extends React.Component {
 							this.props.history.push('/app/rename/browse');
 						},
 					},
-					{ label: 'Cancel', action: false },
+					{ label: 'Keep working', action: false },
 				],
 				false
 			);

@@ -15,7 +15,7 @@ class Button extends React.Component {
 
 	render() {
 		return (
-			<div class='alert-button' onClick={this.handleClick}>
+			<div className='alert-button' onClick={this.handleClick}>
 				{this.props.label}
 			</div>
 		);

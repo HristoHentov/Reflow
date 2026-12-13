@@ -6,21 +6,21 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
-//Electron modules
-const { dialog } = require('electron').remote;
+//Desktop shell
+import { chooseFolder } from '@/lib/bridge.js';
 
 //Components
 import Selector from './components/selector.jsx';
 import Messages from './components/messages.jsx';
 
 //Actions
-import * as alert_actions from 'shared/notifications/alert/actions';
-import * as files_actions from 'screens/rename/views/configure/containers/files/actions';
-import * as progress_actions from 'shared/progress/actions';
-import * as tags_actions from 'screens/rename/views/configure/containers/tags/actions';
+import * as alert_actions from '@/shared/notifications/alert/actions';
+import * as files_actions from '@/screens/rename/views/configure/containers/files/actions';
+import * as progress_actions from '@/shared/progress/actions';
+import * as tags_actions from '@/screens/rename/views/configure/containers/tags/actions';
 
 //Reflow API
-import APIController from 'lib/reflow';
+import APIController from '@/lib/reflow';
 
 class Browse extends React.Component {
 	constructor() {
@@ -30,45 +30,33 @@ class Browse extends React.Component {
 	}
 
 	handleBrowse = async () => {
-		dialog.showOpenDialog({ properties: ['openDirectory'] }, async path => {
-			if (path) {
-				this.setState({ stage: 'loading' });
-				try {
-					const [files, tags] = await Promise.all([
-						this.reflow.fetchFilesInDirectory(path[0]),
-						this.reflow.fetchTags(),
-					]);
-					const count = await this.reflow.fetchFilesCount();
-					console.log(count);
-					this.props.actions.files.load(files);
-					this.props.actions.files.setPath(path[0]);
-					this.props.actions.tags.load(tags);
-					this.props.actions.files.setCount(count);
-					this.setState({ stage: 'configure' });
-				} catch (err) {
-					this.props.actions.alert.openAlert(
-						'There has been an error in loading files',
-						'Please try again or log error.',
-						[
-							{
-								label: 'Log Error',
-								action: err => {
-									console.log(err);
-									this.setState({ stage: 'browse' });
-								},
-							},
-							{
-								label: 'Cancel',
-								action: () => {
-									this.setState({ stage: 'browse' });
-								},
-							},
-						],
-						err
-					);
-				}
-			}
-		});
+		const folder = await chooseFolder();
+		if (!folder) return;
+		this.setState({ stage: 'loading' });
+		try {
+			const [files, tags] = await Promise.all([this.reflow.fetchFilesInDirectory(folder), this.reflow.fetchTags()]);
+			const count = await this.reflow.fetchFilesCount();
+			this.props.actions.files.load(files);
+			this.props.actions.files.setPath(folder);
+			this.props.actions.tags.load(tags);
+			this.props.actions.files.setCount(count);
+			this.setState({ stage: 'configure' });
+		} catch (err) {
+			console.error(err);
+			this.props.actions.alert.openAlert(
+				'Reflow couldn\'t open that folder',
+				'Check that the folder still exists and that you have permission to open it, then try again.',
+				[
+					{
+						label: 'OK',
+						action: () => {
+							this.setState({ stage: 'browse' });
+						},
+					},
+				],
+				err
+			);
+		}
 	};
 
 	handleConfigure = () => {
@@ -78,7 +66,7 @@ class Browse extends React.Component {
 
 	render() {
 		return (
-			<div class='rename-child browse'>
+			<div className='rename-child browse'>
 				<main>
 					<Selector handleBrowse={this.handleBrowse} handleConfigure={this.handleConfigure} stage={this.state.stage} />
 					<Messages count={this.props.store.files.count} handleBrowse={this.handleBrowse} stage={this.state.stage} />

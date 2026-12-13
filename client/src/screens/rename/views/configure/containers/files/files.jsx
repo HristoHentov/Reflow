@@ -7,8 +7,8 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
 //Shared
-import VirtualizedList from 'shared/virtualized-list';
-import Search from 'shared/search-bar';
+import VirtualizedList from '@/shared/virtualized-list';
+import Search from '@/shared/search-bar';
 
 //Components
 import DropArea from './components/dropArea.jsx';
@@ -17,14 +17,14 @@ import Loader from './components/loader.jsx';
 import Sorts from './components/sorts.jsx';
 
 //Actions
-import * as alert_actions from 'shared/notifications/alert/actions';
-import * as attributes_actions from 'screens/rename/views/configure/containers/attributes/actions';
+import * as alert_actions from '@/shared/notifications/alert/actions';
+import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
 import * as files_actions from './actions';
-import * as progress_actions from 'shared/progress/actions';
-import * as tags_actions from 'screens/rename/views/configure/containers/tags/actions';
+import * as progress_actions from '@/shared/progress/actions';
+import * as tags_actions from '@/screens/rename/views/configure/containers/tags/actions';
 
 //Reflow API
-import APIController from 'lib/reflow';
+import APIController from '@/lib/reflow';
 
 class Files extends React.Component {
 	constructor() {
@@ -49,20 +49,20 @@ class Files extends React.Component {
 
 	smallVirtualizedListConfig = config => {
 		if (config.matches) {
-			this.setState({ ...this.state, vListConfig: { width: 880, height: 420, rowHeight: 60 } });
+			this.setState({ vListConfig: { width: 880, height: 420, rowHeight: 60 } });
 			return;
 		}
-		this.setState({ ...this.state, vListConfig: { width: 700, height: 350, rowHeight: 50 } });
+		this.setState({ vListConfig: { width: 700, height: 350, rowHeight: 50 } });
 	};
 
 	bigVirtualizedListConfig = config => {
 		if (config.matches) {
-			this.setState({ ...this.state, vListConfig: { width: 1050, height: 540, rowHeight: 60 } });
+			this.setState({ vListConfig: { width: 1050, height: 540, rowHeight: 60 } });
 			return;
 		}
 		if (window.innerWidth < 1600 || window.innerHeight < 900)
-			this.setState({ ...this.state, vListConfig: { width: 700, height: 350, rowHeight: 50 } });
-		else this.setState({ ...this.state, vListConfig: { width: 880, height: 420, rowHeight: 60 } });
+			this.setState({ vListConfig: { width: 700, height: 350, rowHeight: 50 } });
+		else this.setState({ vListConfig: { width: 880, height: 420, rowHeight: 60 } });
 	};
 
 	renderFiles = (files, render) => {
@@ -95,7 +95,7 @@ class Files extends React.Component {
 
 	updateAttributeStructure = async () => {
 		try {
-			this.props.actions.files.updateLoader(true, 'Updating attribute oreder...');
+			this.props.actions.files.updateLoader(true, 'Updating the preview...');
 			await this.reflow.updateTagsStructure([
 				...this.props.store.attributes.data.map(tag => {
 					let optionsInToObject = {};
@@ -115,21 +115,13 @@ class Files extends React.Component {
 			this.props.actions.files.setCount(count);
 			this.props.actions.files.updateLoader(false, 'Loading...');
 		} catch (err) {
+			console.error(err);
+			// Re-enable the screen; it is disabled while the preview updates.
+			this.props.actions.files.updateLoader(false, 'Loading...');
 			this.props.actions.alert.openAlert(
-				'There has been an error in updating attributes order.',
-				'Please try again or log error.',
-				[
-					{
-						label: 'Log Error',
-						action: err => {
-							console.log(err);
-						},
-					},
-					{
-						label: 'Cancel',
-						action: false,
-					},
-				],
+				'Reflow couldn\'t update the preview',
+				'Please try again. If it keeps happening, restart Reflow.',
+				[{ label: 'OK', action: false }],
 				err
 			);
 		}
@@ -140,7 +132,7 @@ class Files extends React.Component {
 		return (
 			<div id='configure-files'>
 				<div id='configure-files-bar'>
-					<Search style='files' placeholder='Search original name...' onChange={this.searchFiles} />
+					<Search style='files' placeholder='Search by current name...' onChange={this.searchFiles} />
 					<div id='configure-filters'>Filters</div>
 				</div>
 				<Sorts sortFiles={this.props.actions.files.sort} />

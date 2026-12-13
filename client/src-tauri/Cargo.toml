@@ -1,0 +1,23 @@
+[package]
+name = "reflow"
+version = "1.0.0"
+description = "Rename and organize lots of files at once"
+authors = ["Teddy Radenkov", "Hristo Hentov"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.92"
+
+[lib]
+name = "reflow_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-dialog = "2.9"
+tauri-plugin-opener = "2.7"
+tauri-plugin-shell = "2.6"
+serde_json = "1"
+tokio = { version = "1", features = ["sync"] }

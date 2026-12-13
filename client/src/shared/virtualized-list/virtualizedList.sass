@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .virtual-list
   outline: none
   &::-webkit-scrollbar, &::-webkit-scrollbar-track
@@ -7,5 +10,5 @@
     margin: 0
     outline: 0
   &::-webkit-scrollbar-thumb
-    background-color: map-get($blue, 'light')
+    background-color: map.get(colors.$blue, 'light')
     border-radius: 30px

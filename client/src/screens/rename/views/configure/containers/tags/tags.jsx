@@ -7,22 +7,22 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
 //Shared
-import VirtualizedList from 'shared/virtualized-list';
-import Search from 'shared/search-bar';
+import VirtualizedList from '@/shared/virtualized-list';
+import Search from '@/shared/search-bar';
 
 //Components
 import Tag from './components/tag.jsx';
 
 //Actions
-import * as alert_actions from 'shared/notifications/alert/actions';
-import * as attributes_actions from 'screens/rename/views/configure/containers/attributes/actions';
-import * as files_actions from 'screens/rename/views/configure/containers/files/actions';
-import * as options_actions from 'screens/rename/views/configure/containers/options/actions';
-import * as progress_actions from 'shared/progress/actions';
+import * as alert_actions from '@/shared/notifications/alert/actions';
+import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
+import * as files_actions from '@/screens/rename/views/configure/containers/files/actions';
+import * as options_actions from '@/screens/rename/views/configure/containers/options/actions';
+import * as progress_actions from '@/shared/progress/actions';
 import * as tags_actions from './actions';
 
 //Reflow API
-import APIController from 'lib/reflow';
+import APIController from '@/lib/reflow';
 
 class Tags extends React.Component {
 	constructor(props) {
@@ -49,17 +49,17 @@ class Tags extends React.Component {
 		if (config.matches) {
 			return;
 		}
-		this.setState({ ...this.state, vListConfig: { width: 250, height: 150, rowHeight: 30 } });
+		this.setState({ vListConfig: { width: 250, height: 150, rowHeight: 30 } });
 	};
 
 	bigVirtualizedListConfig = config => {
 		if (config.matches) {
-			this.setState({ ...this.state, vListConfig: { width: 300, height: 245, rowHeight: 35 } });
+			this.setState({ vListConfig: { width: 300, height: 245, rowHeight: 35 } });
 			return;
 		}
 		if (window.innerWidth < 1600 || window.innerHeight < 900)
-			this.setState({ ...this.state, vListConfig: { width: 250, height: 150, rowHeight: 30 } });
-		else this.setState({ ...this.state, vListConfig: { width: 300, height: 210, rowHeight: 35 } });
+			this.setState({ vListConfig: { width: 250, height: 150, rowHeight: 30 } });
+		else this.setState({ vListConfig: { width: 300, height: 210, rowHeight: 35 } });
 	};
 
 	renderTags = (tags, render) => {
@@ -83,7 +83,7 @@ class Tags extends React.Component {
 
 	applyTagToFiles = async (tagId, tagType, name, options) => {
 		try {
-			this.props.actions.files.updateLoader(true, 'Applying attribute to files...');
+			this.props.actions.files.updateLoader(true, 'Updating the preview...');
 			// await this.reflow.syncFiles(
 			// 	this.props.store.files.data.map(file => ({
 			// 		Id: file.id,
@@ -113,21 +113,13 @@ class Tags extends React.Component {
 			this.props.actions.options.updateOptions(this.props.store.attributes.count - 1, name, tagType, options);
 			this.props.actions.files.updateLoader(false, 'Loading...');
 		} catch (err) {
+			console.error(err);
+			// Re-enable the screen; it is disabled while the preview updates.
+			this.props.actions.files.updateLoader(false, 'Loading...');
 			this.props.actions.alert.openAlert(
-				'There has been an error in applying attribute to files.',
-				'Please try again or log error.',
-				[
-					{
-						label: 'Log Error',
-						action: err => {
-							console.log(err);
-						},
-					},
-					{
-						label: 'Cancel',
-						action: false,
-					},
-				],
+				'Reflow couldn\'t update the preview',
+				'Please try again. If it keeps happening, restart Reflow.',
+				[{ label: 'OK', action: false }],
 				err
 			);
 		}
@@ -141,8 +133,8 @@ class Tags extends React.Component {
 		const tags = this.filterTags(this.props.store.tags.data, this.state.keyword);
 		return (
 			<div id='configure-tags'>
-				<Search style='tags' placeholder='Search attributes...' onChange={this.searchTags} />
-				<div class='breaker' />
+				<Search style='tags' placeholder='Search rules...' onChange={this.searchTags} />
+				<div className='breaker' />
 				<VirtualizedList
 					width={this.state.vListConfig.width}
 					height={this.state.vListConfig.height}

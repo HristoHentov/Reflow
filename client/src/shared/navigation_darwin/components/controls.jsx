@@ -1,8 +1,8 @@
 //React modules
 import React from 'react';
 
-//Electron modules
-const Remote = require('electron').remote;
+//Desktop shell
+import { appWindow } from '@/lib/bridge.js';
 
 //Components
 import Button from './button.jsx';
@@ -14,27 +14,33 @@ class Controls extends React.Component {
 		//Set default window state to maximize icon
 		this.state = { fullscreen: true, disabled: false, icon: false };
 
-		//Get current window object from electron remote
-		this.window = Remote.getCurrentWindow();
+		this.window = appWindow();
+		this.unlisten = null;
+	}
 
+	async componentDidMount() {
 		//Disable drag and drop into window functionality
 		document.body.addEventListener('dragover', this.onDragOver, false);
 		document.body.addEventListener('drop', this.onDrop, false);
-		this.window.on('focus', this.enableControls);
-		this.window.on('blur', this.disabledControls);
+
+		//Grey out the traffic lights when the window loses focus, like native macOS windows
+		const unlisten = await this.window.onFocusChanged(({ payload: focused }) =>
+			focused ? this.enableControls() : this.disabledControls()
+		);
+		if (this.unmounted) unlisten();
+		else this.unlisten = unlisten;
 	}
 
 	componentWillUnmount() {
-		//Remove event listners
+		this.unmounted = true;
 		document.body.removeEventListener('dragover', this.onDragOver, false);
 		document.body.removeEventListener('drop', this.onDrop, false);
-		this.window.removeListener('focus', this.enableControls);
-		this.window.removeListener('blur', this.disabledControls);
+		if (this.unlisten) this.unlisten();
 	}
 
 	//Disable and enable controls on focus and blur
-	disabledControls = () => this.setState({ ...this.state, disabled: true });
-	enableControls = () => this.setState({ ...this.state, disabled: false });
+	disabledControls = () => this.setState({ disabled: true });
+	enableControls = () => this.setState({ disabled: false });
 
 	//Prevent drag and drop
 	onDragOver = event => {
@@ -46,18 +52,18 @@ class Controls extends React.Component {
 	//Define action for each control button
 	minimize = () => this.window.minimize();
 	fullscreen = () => {
-		this.window.setFullScreen(true);
-		this.setState({ ...this.state, fullscreen: false });
+		this.window.setFullscreen(true);
+		this.setState({ fullscreen: false });
 	};
 	restore = () => {
-		this.window.setFullScreen(false);
-		this.setState({ ...this.state, fullscreen: true });
+		this.window.setFullscreen(false);
+		this.setState({ fullscreen: true });
 	};
 	exit = () => this.window.close();
 
 	//Show and hide icon
-	showIcon = () => this.setState({ ...this.state, icon: true });
-	hideIcon = () => this.setState({ ...this.state, icon: false });
+	showIcon = () => this.setState({ icon: true });
+	hideIcon = () => this.setState({ icon: false });
 
 	render() {
 		return (
