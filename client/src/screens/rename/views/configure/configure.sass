@@ -12,6 +12,10 @@
 		grid-template-columns: 280px minmax(0, 1fr) 280px
 		// Shows through the curved cut above the file list, matching the title bar
 		background: var(--bg2)
+		// Pulled down below the title bar, leaving room around the hero
+		padding-top: 28px
+		@media (max-width: 1279px)
+			padding-top: 20px
 		@media (max-width: 1180px)
 			grid-template-columns: 236px minmax(0, 1fr) 236px
 
@@ -117,29 +121,33 @@
 	#configure-files
 		background: var(--bg)
 		// Cut the top edge along the hero's curve (a 350px circle centred 270px above the
-		// window, see shared/hero), leaving a 6px channel. The pane starts 40px down.
-		-webkit-mask: radial-gradient(circle 356px at 50% -310px, transparent 355.5px, #000 356px)
-		mask: radial-gradient(circle 356px at 50% -310px, transparent 355.5px, #000 356px)
+		// window, see shared/hero), leaving a 22px channel of empty space. The pane starts 68px
+		// down (40px title bar + 28px). Only the toolbar meets the curve; the column headers and rows sit below it.
+		-webkit-mask: radial-gradient(circle 372px at 50% var(--hero-y), transparent 371.5px, #000 372px)
+		mask: radial-gradient(circle 372px at 50% var(--hero-y), transparent 371.5px, #000 372px)
+		--hero-y: -338px
+		@media (max-width: 1279px)
+			--hero-y: -330px
 		position: relative
 		// A thin line along the curved edge
 		&::before
 			content: ''
 			position: absolute
 			z-index: 2
-			left: calc(50% - 357px)
-			top: -667px
-			width: 714px
-			height: 714px
+			left: calc(50% - 373px)
+			top: calc(var(--hero-y) - 373px)
+			width: 746px
+			height: 746px
 			border-radius: 50%
 			border: 1px solid var(--line-hi)
 			pointer-events: none
 
 		.files-toolbar
 			display: flex
-			align-items: center
 			gap: 8px
 			height: 50px
-			padding: 6px 4px 0 12px
+			align-items: center
+			padding: 0 4px 0 12px
 			border-top: 1px solid var(--line-hi)
 			border-bottom: 1px solid var(--line)
 			flex: none
@@ -165,10 +173,10 @@
 			// Keeps the middle clear for the hero's curve
 			.hero-gap
 				flex: none
-				width: 356px
+				width: 280px
 			// Too narrow to fit beside the curve: drop the bar's contents below it instead
 			@media (max-width: 1279px)
-				height: 88px
+				height: 78px
 				align-items: flex-end
 				padding-bottom: 9px
 				.hero-gap
@@ -369,6 +377,7 @@
 		min-height: 0
 		min-width: 0
 		background: var(--bg2)
+		border-top: 1px solid var(--line-hi)
 		&.left
 			border-right: 1px solid var(--line)
 		&.right
