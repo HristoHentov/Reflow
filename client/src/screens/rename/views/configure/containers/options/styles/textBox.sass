@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 #configure-options
 	.option
 		&.textbox
@@ -13,7 +16,7 @@
 				white-space: nowrap
 
 			.input-text
-				background-color: map-get($blue, 'dark')
+				background-color: map.get(colors.$blue, 'dark')
 				flex-grow: 1
 				width: 120px
 				height: 24px				

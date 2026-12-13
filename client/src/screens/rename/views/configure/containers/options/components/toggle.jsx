@@ -14,12 +14,12 @@ class Toggle extends React.Component {
 
 	render() {
 		return (
-			<div class='option toggle'>
-				<div class='input-name'>{this.props.name}</div>
-				<div class='input-toggle' onClick={this.handleClick}>
-					<span class={`input-toggle-on ${this.state.isToggleOn ? 'on' : 'off'}`}>YES</span>
-					<span class={`input-toggle-off ${this.state.isToggleOn ? 'on' : 'off'}`}>NO</span>
-					<div class={`input-toggle-button ${this.state.isToggleOn ? 'on' : 'off'}`} />
+			<div className='option toggle'>
+				<div className='input-name'>{this.props.name}</div>
+				<div className='input-toggle' onClick={this.handleClick}>
+					<span className={`input-toggle-on ${this.state.isToggleOn ? 'on' : 'off'}`}>YES</span>
+					<span className={`input-toggle-off ${this.state.isToggleOn ? 'on' : 'off'}`}>NO</span>
+					<div className={`input-toggle-button ${this.state.isToggleOn ? 'on' : 'off'}`} />
 				</div>
 				<input type='checkbox' defaultChecked={this.state.isToggleOn} />
 			</div>

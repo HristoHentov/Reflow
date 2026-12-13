@@ -4,10 +4,10 @@ import React from 'react';
 
 const Button = ({ match, handler, icon, label }) => {
 	return (
-		<div class={`selector-button ${match ? 'active' : 'inactive'}`} onClick={handler}>
-			<div class='selector-button-icon'>
-				<i class='material-icons'>{icon}</i>
-				<h2 class='selector-button-label'>{label}</h2>
+		<div className={`selector-button ${match ? 'active' : 'inactive'}`} onClick={handler}>
+			<div className='selector-button-icon'>
+				<i className='material-icons'>{icon}</i>
+				<h2 className='selector-button-label'>{label}</h2>
 			</div>
 		</div>
 	);

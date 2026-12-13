@@ -1,10 +1,12 @@
+@use "sass:meta"
+@use "@/styles/colors"
+
 #header-win32
 	width: 100%
 	height: 44px
-	background-color: $black
-	-webkit-app-region: drag
+	background-color: colors.$black
 
-	@import './styles/_button.sass'
-	@import './styles/_controls.sass'
-	@import './styles/_menu.sass'
-	@import './styles/_title.sass'
+	@include meta.load-css('styles/_button.sass')
+	@include meta.load-css('styles/_controls.sass')
+	@include meta.load-css('styles/_menu.sass')
+	@include meta.load-css('styles/_title.sass')

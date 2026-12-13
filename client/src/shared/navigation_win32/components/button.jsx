@@ -4,8 +4,8 @@ import React from 'react';
 
 const Button = ({ type, action }) => {
 	return (
-		<div class={`control-button ${type}`} onClick={action}>
-			<div class='icon' />
+		<div className={`control-button ${type}`} onClick={action}>
+			<div className='icon' />
 		</div>
 	);
 };

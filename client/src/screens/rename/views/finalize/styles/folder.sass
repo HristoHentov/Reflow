@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .folder-animation-container
 	width: 128px
 	height: 78.51px
@@ -21,7 +24,7 @@
 		left: 0
 
 		#polygon-folder-animation-cover
-			fill: $yellow
+			fill: colors.$yellow
 
 	#svg-folder-animation-back
 		width: 51.2px
@@ -31,11 +34,11 @@
 		left: 5px
 
 		#polygon-folder-animation-back
-			fill: $yellow
+			fill: colors.$yellow
 			opacity: 0.8
 
 	.folder-paper
-		background-color: map-get($blue, 'dark')
+		background-color: map.get(colors.$blue, 'dark')
 		width: 120px
 		height: 70px
 		border-radius: 5px
@@ -44,12 +47,12 @@
 		text-align: center
 		line-height: 70px
 		font-size: 20px
-		color: $yellow
+		color: colors.$yellow
 		animation: folder-animation 2s ease-in-out infinite
 		animation-delay: 250ms
 
 		&.white
-			color: map-get($blue, 'dark')
+			color: map.get(colors.$blue, 'dark')
 
 	@keyframes folder-animation
 		0%
@@ -87,10 +90,10 @@
 		text-align: center
 		line-height: 78px
 		font-size: 20px
-		color: $black
+		color: colors.$black
 
 		&.yellow
-			color: $yellow
+			color: colors.$yellow
 
 @media screen and (min-width: 1600px) and (min-height: 900px)
 	.folder-animation-container

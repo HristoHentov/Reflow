@@ -29,14 +29,14 @@ const Selector = ({ stage, handleConfigure, handleBrowse }) => {
 				extention='jpg'
 			/>
 			<div id='selector-stage'>
-				<Button match={stage === 'browse' ? true : false} handler={handleBrowse} label='Browse' icon='search' />
+				<Button match={stage === 'browse' ? true : false} handler={handleBrowse} label='Choose folder' icon='folder_open' />
 				<Button
 					match={stage === 'configure' ? true : false}
 					handler={handleConfigure}
-					label='Configure'
+					label='Next'
 					icon='settings_applications'
 				/>
-				<Label match={stage === 'loading' ? true : false} label='Loading...' icon='layers' />
+				<Label match={stage === 'loading' ? true : false} label='Reading...' icon='layers' />
 			</div>
 		</div>
 	);

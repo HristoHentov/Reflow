@@ -1,11 +1,13 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .control-button
   width: 30px
   height: 30px
   position: relative
   float: left
-  -webkit-app-region: no-drag
   &:hover
-    background-color: map-get($blue, 'dark')
+    background-color: map.get(colors.$blue, 'dark')
 
   &.minimize
     .icon
@@ -15,9 +17,9 @@
       bottom: 10px
       left: 10px
       border-radius: 1px
-      background-color: map-get($gray, 'light')
+      background-color: map.get(colors.$gray, 'light')
     &:hover > .icon
-      background-color: $yellow
+      background-color: colors.$yellow
 
   &.maximize
     .icon
@@ -26,10 +28,10 @@
       position: absolute
       bottom: 10px
       left: 10px
-      border: 1px solid map-get($gray, 'light')
+      border: 1px solid map.get(colors.$gray, 'light')
       border-radius: 1px
     &:hover > .icon
-      border: 1px solid $yellow
+      border: 1px solid colors.$yellow
 
   &.restore
     .icon
@@ -38,7 +40,7 @@
       position: absolute
       bottom: 13px
       left: 13px
-      border: 1px solid map-get($gray, 'light')			
+      border: 1px solid map.get(colors.$gray, 'light')			
       border-radius: 1px
       &:after
         content: ''
@@ -48,11 +50,11 @@
         position: absolute
         bottom: -4px
         left: -4px
-        border: 1px solid map-get($gray, 'light')
-        background-color: $black
+        border: 1px solid map.get(colors.$gray, 'light')
+        background-color: colors.$black
         border-radius: 1px
     &:hover > .icon, &:hover > .icon:after
-      border: 1px solid $yellow
+      border: 1px solid colors.$yellow
 
   &.exit
     .icon
@@ -62,7 +64,7 @@
       top: 14px
       left: 8px
       border-radius: 1px
-      background-color: map-get($gray, 'light')
+      background-color: map.get(colors.$gray, 'light')
       transform: rotate(45deg)
       transform-origin: center
       &:after
@@ -71,8 +73,8 @@
         width: 14px
         height: 1px
         border-radius: 1px
-        background-color: map-get($gray, 'light')
+        background-color: map.get(colors.$gray, 'light')
         transform: rotate(90deg)
         transform-origin: center
     &:hover > .icon, &:hover > .icon:after
-      background-color: $yellow
+      background-color: colors.$yellow

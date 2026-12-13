@@ -1,3 +1,4 @@
+@use "sass:meta"
 .browse
 	main
 		width: 630px
@@ -8,12 +9,12 @@
 		transform: translate(-50%, -50%)
 
 
-@import './styles/button.sass'
-@import './styles/folder.sass'
-@import './styles/label.sass'
-@import './styles/messages.sass'
-@import './styles/selector.sass'
-@import './styles/spinner.sass'
+@include meta.load-css('styles/button.sass')
+@include meta.load-css('styles/folder.sass')
+@include meta.load-css('styles/label.sass')
+@include meta.load-css('styles/messages.sass')
+@include meta.load-css('styles/selector.sass')
+@include meta.load-css('styles/spinner.sass')
 
 @media screen and (min-width: 1600px) and (min-height: 880px)
 	.browse

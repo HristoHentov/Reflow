@@ -1,3 +1,7 @@
+@use "sass:map"
+@use "sass:meta"
+@use "@/styles/colors"
+
 #configure-attributes   
 	display: flex
 	width: 700px   
@@ -15,16 +19,16 @@
 			width: 26px
 			height: 26px
 			border-radius: 50%
-			border: 2px solid map-get($blue, 'dark')
+			border: 2px solid map.get(colors.$blue, 'dark')
 			cursor: pointer
 			position: absolute
 			top: 0
 
 			&:hover
-					background-color: map-get($blue, 'dark')
+					background-color: map.get(colors.$blue, 'dark')
 
 			&.disable
-				border: 2px solid map-get($blue, 'dark')
+				border: 2px solid map.get(colors.$blue, 'dark')
 				opacity: 0.8
 				pointer-events: none
 
@@ -34,7 +38,7 @@
 				text-align: center
 				line-height: 26px
 				font-size: 22px
-				color: $yellow
+				color: colors.$yellow
 				transition: 250ms all ease-in	
 				
 			&.disable
@@ -77,9 +81,9 @@
 					font-size: 12px
 					line-height: 30px
 					text-align: center
-					color: map-get($gray, 'light')
+					color: map.get(colors.$gray, 'light')
 
-	@import './styles/attribute.sass'
+	@include meta.load-css('styles/attribute.sass')
 
 @media screen and (min-width: 1600px) and (min-height: 900px)
 	#configure-attributes   

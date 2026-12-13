@@ -4,8 +4,8 @@ import React from 'react';
 
 const Connector = ({ config }) => {
 	return (
-		<div class='progress-connector' style={config.style}>
-			<div class={`bar ${config.status}`} />
+		<div className='progress-connector' style={config.style}>
+			<div className={`bar ${config.status}`} />
 		</div>
 	);
 };

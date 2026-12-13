@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .folder
   width: 55px
   height: 75px
@@ -36,7 +39,7 @@
     left: 0
     
   .folder-edge
-    stroke: map-get($gray, 'dark')
+    stroke: map.get(colors.$gray, 'dark')
     stroke-width: 4px
   
 
@@ -52,7 +55,7 @@
     font-size: 16px
     text-transform: uppercase
     letter-spacing: 0.1em
-    color: $yellow
+    color: colors.$yellow
 
 @media screen and (min-width: 1600px) and (min-height: 880px)
   .folder

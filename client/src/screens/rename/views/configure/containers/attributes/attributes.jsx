@@ -11,7 +11,7 @@ import Attribute from './components/attribute';
 
 //Actions
 import * as attributes_actions from './actions';
-import * as options_actions from 'screens/rename/views/configure/containers/options/actions';
+import * as options_actions from '@/screens/rename/views/configure/containers/options/actions';
 
 class Attributes extends React.Component {
 	handleRightArrow = () => {
@@ -40,9 +40,9 @@ class Attributes extends React.Component {
 	render() {
 		return (
 			<div id='configure-attributes'>
-				<div class='attribute-scroll'>
+				<div className='attribute-scroll'>
 					<div
-						class={`attribute-arrow left ${
+						className={`attribute-arrow left ${
 							(this.props.store.attributes.count >= 0 && this.props.store.attributes.count < 5) ||
 							this.props.store.attributes.scrollPosition < 5
 								? 'disable'
@@ -50,14 +50,14 @@ class Attributes extends React.Component {
 						}`}
 						onClick={this.handleLeftArrow}
 					>
-						<i class='material-icons'>keyboard_arrow_left</i>
+						<i className='material-icons'>keyboard_arrow_left</i>
 					</div>
 				</div>
-				<div class='attributes'>
-					<div class={`slider pos${this.props.store.attributes.scrollPosition}`}>
+				<div className='attributes'>
+					<div className={`slider pos${this.props.store.attributes.scrollPosition}`}>
 						{this.props.store.attributes.count === 0 ? (
-							<div class='attribute-info'>
-								<h3>Click on attribute to apply it.</h3>
+							<div className='attribute-info'>
+								<h3>Click a rule to add it to the new names.</h3>
 							</div>
 						) : (
 							this.props.store.attributes.data.map(attribute => (
@@ -80,9 +80,9 @@ class Attributes extends React.Component {
 						)}
 					</div>
 				</div>
-				<div class='attribute-scroll'>
+				<div className='attribute-scroll'>
 					<div
-						class={`attribute-arrow right ${
+						className={`attribute-arrow right ${
 							this.props.store.attributes.count < 5 ||
 							this.props.store.attributes.scrollPosition === this.props.store.attributes.count
 								? 'disable'
@@ -90,7 +90,7 @@ class Attributes extends React.Component {
 						}`}
 						onClick={this.handleRightArrow}
 					>
-						<i class='material-icons'>keyboard_arrow_right</i>
+						<i className='material-icons'>keyboard_arrow_right</i>
 					</div>
 				</div>
 			</div>

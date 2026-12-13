@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 #configure-options
 	.option
 		&.numericbox
@@ -20,7 +23,7 @@
 					-webkit-appearance: none
 
 				button
-					background-color: map-get($blue, 'dark')
+					background-color: map.get(colors.$blue, 'dark')
 					border: none
 					height: 24px					
 					width: 24px
@@ -34,16 +37,16 @@
 						line-height: 20px
 						text-align: center
 						font-size: 18px
-						color: $yellow
+						color: colors.$yellow
 
 				.input-number
-					background-color: map-get($blue, 'dark')
+					background-color: map.get(colors.$blue, 'dark')
 					width: 50px
 					height: 24px
 					border-top: none
-					border-right: 3px solid map-get($blue, 'main')
+					border-right: 3px solid map.get(colors.$blue, 'main')
 					border-bottom: none
-					border-left: 3px solid map-get($blue, 'main')
+					border-left: 3px solid map.get(colors.$blue, 'main')
 					letter-spacing: 0.1em
 					font-family: Esphimere
 					font-size: 12px
@@ -73,7 +76,7 @@
 							line-height: 20px
 							text-align: center
 							font-size: 18px
-							color: $yellow
+							color: colors.$yellow
 					.input-number
 						width: 60px
 						height: 30px

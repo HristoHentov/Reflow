@@ -7,9 +7,9 @@ import { List } from 'react-virtualized';
 
 const VirtualizedList = ({ width, height, rowCount, rowHeight, renderer }) => {
 	return (
-		<div class='explorer'>
+		<div className='explorer'>
 			<List
-				class='virtual-list'
+				className='virtual-list'
 				width={width}
 				height={height}
 				rowCount={rowCount}

@@ -14,9 +14,9 @@ class TextBox extends React.Component {
 
 	render() {
 		return (
-			<div class='option textbox'>
-				<div class='input-name'>{this.props.name}</div>
-				<input class='input-text' type='text' onChange={this.handleChange} value={this.state.value} />
+			<div className='option textbox'>
+				<div className='input-name'>{this.props.name}</div>
+				<input className='input-text' type='text' onChange={this.handleChange} value={this.state.value} />
 			</div>
 		);
 	}

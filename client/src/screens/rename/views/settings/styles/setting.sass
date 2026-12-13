@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .setting
 	width: 100%
 	height: auto
@@ -6,7 +9,7 @@
 	transform: translate(0, -50%)
 		
 	.number-label
-		background-color: $yellow
+		background-color: colors.$yellow
 		width: 35px
 		height: 35px
 		margin: auto
@@ -15,7 +18,7 @@
 		line-height: 35px
 		font-size: 14wpx
 		text-align: center
-		color: map-get($blue, 'dark')
+		color: map.get(colors.$blue, 'dark')
 
 	.prompt
 		width: 100%

@@ -4,11 +4,11 @@ import React from 'react';
 
 const Sort = ({ name, config, onSort }) => {
 	return (
-		<div class={`sort ${name.split(' ')[0]}`}>
-			<div class='text' onClick={onSort.bind(this, name.split(' ')[0])}>
-				<h3 class={`name ${config.isActive ? 'active' : ''}`}>{name}</h3>
-				<div class={`icon ${config.isActive ? (config.isSortDown ? 'up' : 'down') : ''}`}>
-					<i class='material-icons'>keyboard_arrow_down</i>
+		<div className={`sort ${name.split(' ')[0]}`}>
+			<div className='text' onClick={onSort.bind(this, name.split(' ')[0])}>
+				<h3 className={`name ${config.isActive ? 'active' : ''}`}>{name}</h3>
+				<div className={`icon ${config.isActive ? (config.isSortDown ? 'up' : 'down') : ''}`}>
+					<i className='material-icons'>keyboard_arrow_down</i>
 				</div>
 			</div>
 		</div>

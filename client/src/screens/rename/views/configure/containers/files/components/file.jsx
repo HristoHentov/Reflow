@@ -4,18 +4,18 @@ import React from 'react';
 
 const File = ({ isSelected, newName, originalName, size, type, toggleIsSelected, id }) => {
 	return (
-		<div class='file' onClick={toggleIsSelected.bind(this, id)}>
-			<div class='file-select'>
-				<div class={`file-check ${isSelected ? 'checked' : 'unchecked'}`}>
-					<i class='material-icons'>done</i>
+		<div className='file' onClick={toggleIsSelected.bind(this, id)}>
+			<div className='file-select'>
+				<div className={`file-check ${isSelected ? 'checked' : 'unchecked'}`}>
+					<i className='material-icons'>done</i>
 				</div>
 			</div>
-			<div class='file-type'>
+			<div className='file-type'>
 				<span>{type}</span>
 			</div>
-			<div class='file-original'>{originalName}</div>
-			<div class='file-new'>{newName}</div>
-			<div class='file-size'>{size}</div>
+			<div className='file-original'>{originalName}</div>
+			<div className='file-new'>{newName}</div>
+			<div className='file-size'>{size}</div>
 		</div>
 	);
 };

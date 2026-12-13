@@ -12,7 +12,7 @@ both live in this repository:
 | Folder | What it is | Built with |
 | --- | --- | --- |
 | [`backend/`](backend) | The file engine: reads folders, builds new names from tags, renames, makes backups | C# on .NET 10 |
-| [`client/`](client) | The desktop app people use | JavaScript and React, packaged with Tauri (moving over from Electron) |
+| [`client/`](client) | The desktop app people use | JavaScript and React, packaged with Tauri 2 |
 
 The app runs the .NET engine as a small helper program (a Tauri "sidecar") and
 talks to it from the UI.
@@ -58,20 +58,18 @@ dotnet test Reflow.sln
 
 ## Client: run and build
 
-The client is being moved from Electron to Tauri. Once that lands in
-`client/`, the steps are:
+You need the .NET 10 SDK too, since the first step builds the engine.
 
 ```sh
 cd client
 npm ci
 npm run sidecar        # publishes the .NET engine into src-tauri/binaries/
-npm run tauri dev      # run the app with live reload
-npm run tauri build    # build an installer for this OS
+npm run dev            # run the app with live reload
+npm run build          # build an installer for this OS
 ```
 
-Until then, `client/` holds the original Electron app. It needs the old
-toolchain it was written for (Node 8 to 10) and the prebuilt engine DLLs in
-`client/lib/`.
+See [`client/README.md`](client/README.md) for how the UI, the Tauri shell and
+the engine fit together.
 
 ## Continuous integration
 
@@ -80,7 +78,7 @@ toolchain it was written for (Node 8 to 10) and the prebuilt engine DLLs in
 
 - **Backend**: restore, build and test with .NET 10.
 - **Client (Tauri)**: installs .NET, Node and Rust, builds the sidecar, then
-  the app. This job switches on by itself once `client/src-tauri/` exists.
+  the app. This job switches on by itself because `client/src-tauri/` exists.
 
 ## License
 
