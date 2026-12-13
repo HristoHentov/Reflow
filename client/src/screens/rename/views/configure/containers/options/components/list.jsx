@@ -23,7 +23,7 @@ class List extends React.Component {
 
 	render() {
 		return (
-			<div class='option droplist'>
+			<div className='option droplist'>
 				<select value={this.state.selected} onChange={this.handleChange}>
 					<option value={this.props.value} disabled>
 						{this.props.value}
@@ -34,16 +34,16 @@ class List extends React.Component {
 						</option>
 					))}
 				</select>
-				<div class='styled-select'>
-					<div class='styled-header' onClick={this.handleDropDown}>
+				<div className='styled-select'>
+					<div className='styled-header' onClick={this.handleDropDown}>
 						<span>{this.state.selected}</span>
-						<i class={`material-icons ${this.state.isOpen ? 'open' : 'closed'}`}>keyboard_arrow_down</i>
+						<i className={`material-icons ${this.state.isOpen ? 'open' : 'closed'}`}>keyboard_arrow_down</i>
 					</div>
-					<ul class={`styled-options ${this.state.isOpen ? 'open' : 'closed'}`}>
+					<ul className={`styled-options ${this.state.isOpen ? 'open' : 'closed'}`}>
 						{this.props.list.map((item, index) => (
 							<li
 								key={`${this.props.value}-${index}-div`}
-								class={`styled-option ${this.state.selected === item ? 'selected' : ''}`}
+								className={`styled-option ${this.state.selected === item ? 'selected' : ''}`}
 								onClick={this.handleSelect.bind(this, item)}
 							>
 								{item}

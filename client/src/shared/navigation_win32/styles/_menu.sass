@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 nav
   width: 449.04px
   height: 81.472px
@@ -13,7 +16,7 @@ nav
     position: absolute
     top: -620px
     left: -125px
-    background-color: map-get($blue, 'main')
+    background-color: map.get(colors.$blue, 'main')
 
   #menu
     width: 100%
@@ -21,14 +24,13 @@ nav
     position: relative
     svg
       position: relative
-      -webkit-app-region: no-drag
       z-index: 1
 
       .link
-        fill: $black
+        fill: colors.$black
         cursor: pointer
         &:hover + i
-          color: $yellow
+          color: colors.$yellow
         &.disabled
           pointer-events: none
 
@@ -36,7 +38,7 @@ nav
       pointer-events: none
       position: absolute
       font-size: 17px
-      color: map-get($gray, 'light')
+      color: map.get(colors.$gray, 'light')
       z-index: 2
       &.route-rename
         top: 38px
@@ -61,8 +63,7 @@ nav
     position: absolute
     top: -575px
     left: -80px
-    background-color: $yellow
-    -webkit-app-region: drag
+    background-color: colors.$yellow
 
     h1
       width: 100%
@@ -73,4 +74,4 @@ nav
       letter-spacing: 0.1em
       text-transform: capitalize
       text-align: center
-      color: $black
+      color: colors.$black

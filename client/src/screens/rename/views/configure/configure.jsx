@@ -13,18 +13,18 @@ import Options from './containers/options';
 import Tags from './containers/tags';
 
 //Actions
-import * as alert_actions from 'shared/notifications/alert/actions';
-import * as progress_actions from 'shared/progress/actions';
+import * as alert_actions from '@/shared/notifications/alert/actions';
+import * as progress_actions from '@/shared/progress/actions';
 
 class Configure extends React.Component {
 	handleSettings = () => {
 		if (!this.props.store.progress.unsaved) {
 			this.props.actions.alert.openAlert(
-				'There are no file changes detected.',
-				'Please add at least one attribute before continuing.',
+				'The file names haven\'t changed yet',
+				'Click a rule to add it to the new file names, then continue.',
 				[
 					{
-						label: 'Okay',
+						label: 'OK',
 						action: false,
 					},
 				],
@@ -37,8 +37,8 @@ class Configure extends React.Component {
 			newNames.push(`${this.props.store.files.data[i].newName}.${this.props.store.files.data[i].type}`);
 		if (this.props.store.files.count != new Set(newNames).size) {
 			this.props.actions.alert.openAlert(
-				'There are files detected that contain duplicate names.',
-				'If you continue, then (n) will be appended to each duplicate file - Ex: file_name(1)',
+				'Some files would get the same name',
+				'Reflow will add a number to tell them apart, for example photo(1) and photo(2).',
 				[
 					{
 						label: 'Continue',
@@ -48,7 +48,7 @@ class Configure extends React.Component {
 						},
 					},
 					{
-						label: 'Cancel',
+						label: 'Go back',
 						action: false,
 					},
 				],
@@ -62,17 +62,17 @@ class Configure extends React.Component {
 
 	render() {
 		return (
-			<div class='rename-child configure'>
-				<div class='viewer'>
+			<div className='rename-child configure'>
+				<div className='viewer'>
 					<Files />
 					<Tags />
 					<Attributes />
 					<Options />
-					<div class='next-to-settings'>
-						<div class='next-button' onClick={this.handleSettings}>
-							<i class='material-icons'>keyboard_arrow_down</i>
+					<div className='next-to-settings'>
+						<div className='next-button' onClick={this.handleSettings}>
+							<i className='material-icons'>keyboard_arrow_down</i>
 							<h2>Settings</h2>
-							<i class='material-icons'>keyboard_arrow_down</i>
+							<i className='material-icons'>keyboard_arrow_down</i>
 						</div>
 					</div>
 				</div>

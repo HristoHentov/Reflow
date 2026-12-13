@@ -16,7 +16,7 @@ class CheckList extends React.Component {
 		return (
 			<div>
 				{this.props.value.map((checkbox, index) => (
-					<div class='checkbox-list-item' key={`${index}-list-${this.props.listKey}`}>
+					<div className='checkbox-list-item' key={`${index}-list-${this.props.listKey}`}>
 						<CheckBox
 							value={checkbox.props.value}
 							name={checkbox.props.name}

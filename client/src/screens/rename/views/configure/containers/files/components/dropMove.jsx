@@ -32,9 +32,9 @@ class DropMove extends React.Component {
 
 	render() {
 		return (
-			<div class='drop-container'>
+			<div className='drop-container'>
 				<div
-					class='drop'
+					className='drop'
 					data-id={this.props.id}
 					onDragEnter={this.handleDragEnter}
 					onDragOver={this.handleDragOver}
@@ -42,8 +42,8 @@ class DropMove extends React.Component {
 					onDrop={this.handleDrop}
 				>
 					{this.props.name}
-					<div class={`drag-animation ${this.state.stage}`}>
-						<i class='material-icons'>done</i>
+					<div className={`drag-animation ${this.state.stage}`}>
+						<i className='material-icons'>done</i>
 					</div>
 				</div>
 			</div>

@@ -1,5 +1,8 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .attribute
-	background-color: map-get($blue, 'dark')
+	background-color: map.get(colors.$blue, 'dark')
 	width: 128px
 	height: 30px
 	border-radius: 5px
@@ -19,20 +22,20 @@
 
 	&:hover
 		font-family: Esphimere-Bold
-		background-color: $yellow
-		color: $black
+		background-color: colors.$yellow
+		color: colors.$black
 
 	&.selected 
 		font-family: Esphimere-Bold
-		background-color: $yellow
-		color: $black
+		background-color: colors.$yellow
+		color: colors.$black
 
 	&.first
 		margin-left: 0
 
 	&.dragging
 		font-family: Esphimere
-		background-color: map-get($blue, 'dark')
+		background-color: map.get(colors.$blue, 'dark')
 		color: #FFF
 		transform: scale(0)
 

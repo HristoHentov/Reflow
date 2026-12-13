@@ -1,3 +1,7 @@
+@use "sass:map"
+@use "sass:meta"
+@use "@/styles/colors"
+
 #configure-files
   width: 700px
   height: 439px
@@ -9,7 +13,7 @@
     display: flex
 
     #configure-filters
-      background-color: map-get($blue, 'dark')
+      background-color: map.get(colors.$blue, 'dark')
       width: 135px
       height: 40px
       font-size: 12px
@@ -19,13 +23,13 @@
       color: #FFF
       padding-left: 15px
 
-  @import './styles/dropArea.sass'
-  @import './styles/dropDelete.sass'
-  @import './styles/dropMove.sass'
-  @import './styles/file.sass'
-  @import './styles/loader.sass'
-  @import './styles/sort.sass'
-  @import './styles/sorts.sass'
+  @include meta.load-css('styles/dropArea.sass')
+  @include meta.load-css('styles/dropDelete.sass')
+  @include meta.load-css('styles/dropMove.sass')
+  @include meta.load-css('styles/file.sass')
+  @include meta.load-css('styles/loader.sass')
+  @include meta.load-css('styles/sort.sass')
+  @include meta.load-css('styles/sorts.sass')
 
 
 @media screen and (min-width: 1600px) and (min-height: 900px)

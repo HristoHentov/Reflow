@@ -1,3 +1,7 @@
+@use "sass:map"
+@use "sass:meta"
+@use "@/styles/colors"
+
 .alert
 	background-color: rgba(7, 10, 13, 0.95)
 	position: fixed
@@ -17,7 +21,7 @@
 		opacity: 0
 
 	.alert-board
-		background-color: map-get($blue, 'dark')
+		background-color: map.get(colors.$blue, 'dark')
 		width: 800px
 		height: 300px
 		position: absolute
@@ -85,5 +89,5 @@
 					transition-delay: 0ms
 
 
-	@import './styles/button.sass'
+	@include meta.load-css('styles/button.sass')
 

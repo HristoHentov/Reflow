@@ -1,8 +1,11 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 #selector
   width: 370px
   height: 370px
   border-radius: 50%
-  background-color: map-get($blue, 'main')
+  background-color: map.get(colors.$blue, 'main')
   position: absolute
   top: 0
   left: 50%

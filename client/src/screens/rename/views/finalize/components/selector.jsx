@@ -5,10 +5,10 @@ import React from 'react';
 
 const Selector = ({ handleOpenInFolder, open }) => {
 	return (
-		<div class='open-in-folder'>
-			<svg class='svg-open-in-folder' viewport='0 0 100 100'>
+		<div className='open-in-folder'>
+			<svg className='svg-open-in-folder' viewport='0 0 100 100'>
 				<circle
-					class={`circle-open-in-folder small ${open ? 'open' : ''}`}
+					className={`circle-open-in-folder small ${open ? 'open' : ''}`}
 					r='155'
 					cx='185'
 					cy='185'
@@ -17,7 +17,7 @@ const Selector = ({ handleOpenInFolder, open }) => {
 				/>
 				<MediaQuery query='(min-width: 1600px) and (min-height: 900px)'>
 					<circle
-						class={`circle-open-in-folder ${open ? 'open' : ''}`}
+						className={`circle-open-in-folder ${open ? 'open' : ''}`}
 						r='180'
 						cx='215'
 						cy='215'
@@ -27,10 +27,10 @@ const Selector = ({ handleOpenInFolder, open }) => {
 				</MediaQuery>
 			</svg>
 
-			<div class={`folder-button ${open ? 'open' : ''}`} onClick={handleOpenInFolder}>
-				<div class='folder-button-icon'>
-					<i class='material-icons'>folder_open</i>
-					<h2 class='folder-button-label'>Open in folder</h2>
+			<div className={`folder-button ${open ? 'open' : ''}`} onClick={handleOpenInFolder}>
+				<div className='folder-button-icon'>
+					<i className='material-icons'>folder_open</i>
+					<h2 className='folder-button-label'>Show files</h2>
 				</div>
 			</div>
 		</div>

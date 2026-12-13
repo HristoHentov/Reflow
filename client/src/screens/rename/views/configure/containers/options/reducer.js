@@ -1,6 +1,6 @@
 const defaultState = {
 	data: [],
-	name: 'Atttribute',
+	name: 'Rule',
 	attributeId: 0,
 };
 

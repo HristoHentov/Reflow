@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .progress-step
   width: 34px
   height: 34px
@@ -5,7 +8,7 @@
   z-index: 1
 
   .circle
-    background-color: $black
+    background-color: colors.$black
     border-radius: 50%
     position: absolute
     top: 7px
@@ -24,7 +27,7 @@
       transition-delay: 1s
 
     .icon
-      background-color: $yellow
+      background-color: colors.$yellow
       width: 34px
       height: 34px
       position: absolute
@@ -46,10 +49,10 @@
         font-size: 14px
         transition: all 500ms ease-in
         &.active
-          color: $black
+          color: colors.$black
           transition-delay: 1s
         &.inactive
-          color: $yellow
+          color: colors.$yellow
 
   .link
     width: auto
@@ -62,11 +65,11 @@
       line-height: 34px
       font-size: 14px
       text-transform: capitalize
-      color: map-get($gray, 'light')
+      color: map.get(colors.$gray, 'light')
       cursor: pointer
 
       &.current
-        color: $yellow
+        color: colors.$yellow
         pointer-events: none
 
       &.disable
@@ -76,7 +79,7 @@
         color: #FFF
       
     .link-slider
-      background-color: map-get($blue, 'main')
+      background-color: map.get(colors.$blue, 'main')
       height: 100%
       float: right
       position: absolute

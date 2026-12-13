@@ -1,0 +1,5 @@
+/target/
+/gen/schemas
+# Built by `npm run sidecar` from the C# host project
+/binaries/*
+!/binaries/.gitkeep
