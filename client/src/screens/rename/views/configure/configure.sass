@@ -129,19 +129,6 @@
 		--hero-y: -342px
 		@media (max-width: 1279px)
 			--hero-y: -334px
-		position: relative
-		// A thin line along the curved edge
-		&::before
-			content: ''
-			position: absolute
-			z-index: 2
-			left: calc(50% - 381px)
-			top: calc(var(--hero-y) - 381px)
-			width: 762px
-			height: 762px
-			border-radius: 50%
-			border: 1px solid var(--line-hi)
-			pointer-events: none
 
 		.files-toolbar
 			display: flex
@@ -149,7 +136,9 @@
 			height: 54px
 			align-items: center
 			padding: 4px 4px 0 12px
-			background: var(--bg2)
+			// The line along the curved edge: drawn from the same circle as the mask above,
+			// so it follows the cut exactly and meets the straight top edge cleanly.
+			background: radial-gradient(circle 382px at 50% var(--hero-y), transparent 379.5px, var(--line-hi) 380px, var(--line-hi) 381px, transparent 381.5px) no-repeat, var(--bg2)
 			border-top: 1px solid var(--line-hi)
 			border-bottom: 1px solid var(--line)
 			flex: none
