@@ -11,12 +11,12 @@ class Search extends React.Component {
 	};
 	render() {
 		return (
-			<div class={`search ${this.props.style}`}>
-				<div class='search-icon'>
-					<i class='material-icons'>search</i>
+			<div className={`search ${this.props.style}`}>
+				<div className='search-icon'>
+					<i className='material-icons'>search</i>
 				</div>
 				<input
-					class='search-text'
+					className='search-text'
 					type='text'
 					placeholder={this.props.placeholder}
 					onChange={this.props.onChange}

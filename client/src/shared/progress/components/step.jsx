@@ -4,20 +4,20 @@ import React from 'react';
 
 const Step = ({ config, handleAction }) => {
 	return (
-		<div class='progress-step' style={config.style}>
-			<div class={`circle ${config.status}`}>
-				<div class={`icon ${config.status}`}>
-					<h2 class={`label ${config.status}`}>{config.iconLabel}</h2>
+		<div className='progress-step' style={config.style}>
+			<div className={`circle ${config.status}`}>
+				<div className={`icon ${config.status}`}>
+					<h2 className={`label ${config.status}`}>{config.iconLabel}</h2>
 				</div>
 			</div>
-			<div class='link'>
+			<div className='link'>
 				<div
-					class={`link-label ${config.current ? 'current' : ''} ${config.disable ? 'disable' : ''}`}
+					className={`link-label ${config.current ? 'current' : ''} ${config.disable ? 'disable' : ''}`}
 					onClick={handleAction}
 				>
 					{config.linkLabel}
 				</div>
-				<div class={`link-slider ${config.status}`} />
+				<div className={`link-slider ${config.status}`} />
 			</div>
 		</div>
 	);

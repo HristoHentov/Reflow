@@ -1,0 +1,21 @@
+{
+	"$schema": "../gen/schemas/desktop-schema.json",
+	"identifier": "default",
+	"description": "What the Reflow window may do. The C# file engine is reached only through the reflow_call command; the UI has no shell access.",
+	"windows": ["main"],
+	"permissions": [
+		"core:default",
+		"core:window:allow-start-dragging",
+		"core:window:allow-minimize",
+		"core:window:allow-maximize",
+		"core:window:allow-unmaximize",
+		"core:window:allow-toggle-maximize",
+		"core:window:allow-set-fullscreen",
+		"core:window:allow-close",
+		"dialog:allow-open",
+		{
+			"identifier": "opener:allow-open-path",
+			"allow": [{ "path": "**" }]
+		}
+	]
+}

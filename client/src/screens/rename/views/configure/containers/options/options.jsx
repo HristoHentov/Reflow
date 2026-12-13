@@ -16,12 +16,12 @@ import TextBox from './components/textBox';
 import Toggle from './components/toggle';
 
 //Actions
-import * as alert_actions from 'shared/notifications/alert/actions';
-import * as attributes_actions from 'screens/rename/views/configure/containers/attributes/actions';
-import * as files_actions from 'screens/rename/views/configure/containers/files/actions';
+import * as alert_actions from '@/shared/notifications/alert/actions';
+import * as attributes_actions from '@/screens/rename/views/configure/containers/attributes/actions';
+import * as files_actions from '@/screens/rename/views/configure/containers/files/actions';
 
 //Reflow API
-import APIController from 'lib/reflow';
+import APIController from '@/lib/reflow';
 
 class Options extends React.Component {
 	constructor() {
@@ -42,7 +42,7 @@ class Options extends React.Component {
 		return data.map((option, index) => {
 			const OptionComponent = this.options[option.type];
 			return (
-				<div class='option-wrapper' key={`${attributeId}-options-wrapper-${index}`}>
+				<div className='option-wrapper' key={`${attributeId}-options-wrapper-${index}`}>
 					{option.type === 'CheckList' ? (
 						<CheckList
 							{...option.props}
@@ -75,7 +75,7 @@ class Options extends React.Component {
 
 	updateOptionsData = async updatedOptions => {
 		try {
-			this.props.actions.files.updateLoader(true, 'Updating attribute options...');
+			this.props.actions.files.updateLoader(true, 'Updating the preview...');
 			let optionsInToObject = {};
 			updatedOptions.forEach(option => {
 				optionsInToObject[option.props.name] = option.props.value;
@@ -91,28 +91,20 @@ class Options extends React.Component {
 			this.props.actions.files.setCount(count);
 			this.props.actions.files.updateLoader(false, 'Loading...');
 		} catch (err) {
+			console.error(err);
+			// Re-enable the screen; it is disabled while the preview updates.
+			this.props.actions.files.updateLoader(false, 'Loading...');
 			this.props.actions.alert.openAlert(
-				'There has been an error in updating attribute options.',
-				'Please try again or log error.',
-				[
-					{
-						label: 'Log Error',
-						action: err => {
-							console.log(err);
-						},
-					},
-					{
-						label: 'Cancel',
-						action: false,
-					},
-				],
+				'Reflow couldn\'t update the preview',
+				'Please try again. If it keeps happening, restart Reflow.',
+				[{ label: 'OK', action: false }],
 				err
 			);
 		}
 	};
 
 	getCurrentOptions = (data, attributeId) => {
-		if (data.length === 0) return <div class='initial-message'>Select attribute to view options</div>;
+		if (data.length === 0) return <div className='initial-message'>Select a rule to change its settings</div>;
 		else return this.renderOptions(data, attributeId);
 	};
 
@@ -120,9 +112,9 @@ class Options extends React.Component {
 		return (
 			<div id='configure-options'>
 				<div id='configure-options-name'>{`${this.props.store.options.name} Options`}</div>
-				<div class='breaker' />
-				<div class='opitons'>
-					<div class='options-list'>
+				<div className='breaker' />
+				<div className='opitons'>
+					<div className='options-list'>
 						{this.getCurrentOptions(this.props.store.options.data, this.props.store.options.attributeId)}
 					</div>
 				</div>

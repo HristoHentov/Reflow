@@ -14,12 +14,12 @@ import * as alert_actions from './actions';
 
 const Alert = ({ actions, isOn, message, prompt, buttons, err }) => {
 	return (
-		<div class={`alert ${isOn ? 'on' : 'off'}`}>
-			<div class={`alert-board ${isOn ? 'on' : 'off'}`}>
-				<div class='message-buttons-container'>
-					<h1 class={`alert-message ${isOn ? 'on' : 'off'}`}>{message}</h1>
-					<h1 class={`alert-prompt ${isOn ? 'on' : 'off'}`}>{prompt}</h1>
-					<div class={`alert-buttons ${isOn ? 'on' : 'off'}`}>
+		<div className={`alert ${isOn ? 'on' : 'off'}`}>
+			<div className={`alert-board ${isOn ? 'on' : 'off'}`}>
+				<div className='message-buttons-container'>
+					<h1 className={`alert-message ${isOn ? 'on' : 'off'}`}>{message}</h1>
+					<h1 className={`alert-prompt ${isOn ? 'on' : 'off'}`}>{prompt}</h1>
+					<div className={`alert-buttons ${isOn ? 'on' : 'off'}`}>
 						{buttons.map((button, index) => (
 							<AlertButton key={index} label={button.label} onClick={button.action} alert={actions.alert} err={err} />
 						))}

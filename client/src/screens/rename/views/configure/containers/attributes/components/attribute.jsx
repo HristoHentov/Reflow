@@ -47,7 +47,7 @@ class Attribute extends React.Component {
 	render() {
 		return (
 			<div
-				class={`attribute ${this.state.stage} ${this.props.isActive && this.props.isOptions ? 'selected' : ''}`}
+				className={`attribute ${this.state.stage} ${this.props.isActive && this.props.isOptions ? 'selected' : ''}`}
 				data-id={this.props.id}
 				draggable={true}
 				onDragStart={this.handleDragStart}

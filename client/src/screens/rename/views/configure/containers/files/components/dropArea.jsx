@@ -34,8 +34,8 @@ class DropArea extends React.Component {
 
 	render() {
 		return (
-			<div class={`drop-area ${this.props.store.attributes.isBeingDragged ? 'open' : 'close'}`}>
-				<div class='drops'>
+			<div className={`drop-area ${this.props.store.attributes.isBeingDragged ? 'open' : 'close'}`}>
+				<div className='drops'>
 					{this.props.store.attributes.data.map(drop => (
 						<DropMove key={`drop-${drop.id}`} name={drop.name} id={drop.id} onDrop={this.onDropMove} />
 					))}

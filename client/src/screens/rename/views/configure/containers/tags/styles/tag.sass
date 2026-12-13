@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .tag
 	width: 250px
 	height: 30px
@@ -7,12 +10,12 @@
 	line-height: 30px
 
 	&:hover
-		background-color: map-get($blue, 'dark')
+		background-color: map.get(colors.$blue, 'dark')
 
 	i
 		line-height: 30px
 		padding: 0 10px 0 20px
-		color: map-get($gray, 'light')
+		color: map.get(colors.$gray, 'light')
 
 	.tag-name
 		font-family: Esphimere
@@ -20,7 +23,7 @@
 		font-size: 12px
 
 	.tag-counter
-		background-color: $yellow
+		background-color: colors.$yellow
 		width: 17px
 		height: 17px
 		position: absolute
@@ -31,7 +34,7 @@
 		line-height: 17px
 		text-align: center
 		font-size: 11px
-		color: $black
+		color: colors.$black
 
 		&.show
 			display: block

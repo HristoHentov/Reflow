@@ -15,7 +15,7 @@ export function hideOptions() {
 		type: 'OPTIONS_DATA_UPDATE',
 		payload: {
 			attributeId: 0,
-			name: 'Attribute',
+			name: 'Rule',
 			options: [],
 		},
 	};

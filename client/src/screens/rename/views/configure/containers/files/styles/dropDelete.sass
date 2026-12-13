@@ -1,7 +1,10 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .delete-drop
 	width: 146px
 	height: 46px
-	border: 2px solid map-get($blue, 'dark')
+	border: 2px solid map.get(colors.$blue, 'dark')
 	position: absolute
 	bottom: -25px
 	left: 50%
@@ -21,7 +24,7 @@
 		color: #FFF
 	
 	.drag-animation
-		background-color: map-get($blue, 'dark')
+		background-color: map.get(colors.$blue, 'dark')
 		width: 0
 		height: 0
 		position: absolute
@@ -38,7 +41,7 @@
 			visibility: hidden
 			opacity: 0
 			font-size: 50px
-			color: $yellow
+			color: colors.$yellow
 			transition: 350ms all ease-in
 
 		&.draggedOver, &.dropped

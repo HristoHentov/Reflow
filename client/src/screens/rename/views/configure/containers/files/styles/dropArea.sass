@@ -1,5 +1,8 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 .drop-area
-	background-color: map-get($blue, 'main')
+	background-color: map.get(colors.$blue, 'main')
 	width: 700px
 	height: 350px
 	position: absolute
@@ -28,7 +31,7 @@
 				margin: 0
 				outline: 0
 			&::-webkit-scrollbar-thumb
-				background-color: map-get($blue, 'light')
+				background-color: map.get(colors.$blue, 'light')
 				border-radius: 30px
 
 @media screen and (min-width: 1600px) and (min-height: 900px)

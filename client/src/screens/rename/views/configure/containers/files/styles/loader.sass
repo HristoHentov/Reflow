@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 #configure-files-loader
 	width: 700px
 	height: 350px
@@ -12,8 +15,8 @@
 			width: 20px
 			height: 20px
 			margin: auto
-			border: 5px solid map-get($blue, 'dark')
-			border-top: 5px solid $yellow
+			border: 5px solid map.get(colors.$blue, 'dark')
+			border-top: 5px solid colors.$yellow
 			border-radius: 50%
 			animation: spinner-files 750ms infinite linear
 

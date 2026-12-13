@@ -31,15 +31,15 @@ class NumericBox extends React.Component {
 
 	render() {
 		return (
-			<div class='option numericbox'>
-				<div class='input-name'>{this.props.name}</div>
-				<div class='numericbox-container'>
-					<button class='subtract' onClick={this.handleSubtract}>
-						<i class='material-icons'>remove</i>
+			<div className='option numericbox'>
+				<div className='input-name'>{this.props.name}</div>
+				<div className='numericbox-container'>
+					<button className='subtract' onClick={this.handleSubtract}>
+						<i className='material-icons'>remove</i>
 					</button>
-					<input class='input-number' type='number' value={this.state.number} onChange={this.handleOnChange} />
-					<button class='add' onClick={this.handleAdd}>
-						<i class='material-icons'>add</i>
+					<input className='input-number' type='number' value={this.state.number} onChange={this.handleOnChange} />
+					<button className='add' onClick={this.handleAdd}>
+						<i className='material-icons'>add</i>
 					</button>
 				</div>
 			</div>

@@ -33,15 +33,15 @@ class DropDelete extends React.Component {
 	render() {
 		return (
 			<div
-				class='delete-drop'
+				className='delete-drop'
 				onDragEnter={this.handleDragEnter}
 				onDragOver={this.handleDragOver}
 				onDragLeave={this.handleDragLeave}
 				onDrop={this.handleDrop}
 			>
-				<i class='material-icons'>delete_forever</i>
-				<div class={`drag-animation ${this.state.delete}`}>
-					<i class='material-icons'>done</i>
+				<i className='material-icons'>delete_forever</i>
+				<div className={`drag-animation ${this.state.delete}`}>
+					<i className='material-icons'>done</i>
 				</div>
 			</div>
 		);

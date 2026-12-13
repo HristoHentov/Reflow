@@ -3,9 +3,9 @@ import React from 'react';
 
 const Option = ({ action, label, icon, selected }) => {
 	return (
-		<div class={`option ${selected ? 'active' : ''}`} onClick={action}>
-			<i class='material-icons'>{icon}</i>
-			<h2 class='label'>{label}</h2>
+		<div className={`option ${selected ? 'active' : ''}`} onClick={action}>
+			<i className='material-icons'>{icon}</i>
+			<h2 className='label'>{label}</h2>
 		</div>
 	);
 };

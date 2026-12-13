@@ -1,8 +1,8 @@
 //React modules
 import React from 'react';
 
-//Electron modules
-const Remote = require('electron').remote;
+//Desktop shell
+import { appWindow } from '@/lib/bridge.js';
 
 //Components
 import Button from './button.jsx';
@@ -14,25 +14,33 @@ class Controls extends React.Component {
 		//Set default window state to maximize icon
 		this.state = { maximize: true };
 
-		//Get current window object from electron remote
-		this.window = Remote.getCurrentWindow();
+		this.window = appWindow();
+		this.unlisten = null;
+	}
 
+	async componentDidMount() {
 		//Disable drag and drop into window functionality
 		document.body.addEventListener('dragover', this.onDragOver, false);
 		document.body.addEventListener('drop', this.onDrop, false);
 
-		//Add event listners on max and restore control button
-		this.window.on('maximize', this.onMaximize);
-		this.window.on('unmaximize', this.onRestore);
+		//Keep the max/restore icon in sync with the window
+		this.syncMaximized();
+		const unlisten = await this.window.onResized(this.syncMaximized);
+		if (this.unmounted) unlisten();
+		else this.unlisten = unlisten;
 	}
 
 	componentWillUnmount() {
-		//Remove event listners
+		this.unmounted = true;
 		document.body.removeEventListener('dragover', this.onDragOver, false);
 		document.body.removeEventListener('drop', this.onDrop, false);
-		this.window.removeListener('maximize', this.onMaximize);
-		this.window.removeListener('unmaximize', this.onRestore);
+		if (this.unlisten) this.unlisten();
 	}
+
+	syncMaximized = async () => {
+		const maximized = await this.window.isMaximized();
+		if (!this.unmounted) this.setState({ maximize: !maximized });
+	};
 
 	//Prevent drag and drop
 	onDragOver = event => {
@@ -40,10 +48,6 @@ class Controls extends React.Component {
 		event.preventDefault();
 	};
 	onDrop = event => event.preventDefault();
-
-	//Update state based on max/restore state
-	onMaximize = () => this.setState({ maximize: false });
-	onRestore = () => this.setState({ maximize: true });
 
 	//Define action for each control button
 	minimize = () => this.window.minimize();

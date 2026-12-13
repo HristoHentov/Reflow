@@ -1,7 +1,7 @@
 //React modules
 import PropTypes from 'prop-types';
 import React from 'react';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router';
 import { TransitionGroup, CSSTransition } from 'react-transition-group';
 
 //Redux modules
@@ -9,20 +9,22 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
 //Shared
-import Progress from 'shared/progress';
+import { createRefCache } from '@/lib/router.jsx';
+import Progress from '@/shared/progress';
 
 //Views
-import Browse from 'screens/rename/views/browse';
-import Configure from 'screens/rename/views/configure';
-import Finalize from 'screens/rename/views/finalize';
-import Settings from 'screens/rename/views/settings';
+import Browse from '@/screens/rename/views/browse';
+import Configure from '@/screens/rename/views/configure';
+import Finalize from '@/screens/rename/views/finalize';
+import Settings from '@/screens/rename/views/settings';
 
 //Actions
-import * as progressActions from 'shared/progress/actions';
+import * as progressActions from '@/shared/progress/actions';
 
 class Rename extends React.Component {
 	constructor(props) {
 		super(props);
+		this.pageRef = createRefCache();
 	}
 
 	componentDidMount() {
@@ -36,23 +38,28 @@ class Rename extends React.Component {
 	childFactoryCreator = animation => child => React.cloneElement(child, { classNames: animation });
 
 	render() {
+		const { history, location } = this.props;
+		const nodeRef = this.pageRef(location.pathname);
 		return (
 			<div id='rename'>
 				<TransitionGroup childFactory={this.childFactoryCreator(this.props.store.progress.animation)}>
 					<CSSTransition
-						key={this.props.location.pathname}
+						key={location.pathname}
+						nodeRef={nodeRef}
 						timeout={500}
 						classNames={this.props.store.progress.animation}
 					>
-						<Switch location={this.props.location}>
-							<Route path='/app/rename/browse' render={props => <Browse {...props} />} />
-							<Route path='/app/rename/configure' render={props => <Configure {...props} />} />
-							<Route path='/app/rename/settings' render={props => <Settings {...props} />} />
-							<Route path='/app/rename/finalize' render={props => <Finalize {...props} />} />
-						</Switch>
+						<div ref={nodeRef} className='transition-page'>
+							<Routes location={location}>
+								<Route path='browse' element={<Browse history={history} />} />
+								<Route path='configure' element={<Configure history={history} />} />
+								<Route path='settings' element={<Settings history={history} />} />
+								<Route path='finalize' element={<Finalize history={history} />} />
+							</Routes>
+						</div>
 					</CSSTransition>
 				</TransitionGroup>
-				<Progress history={this.props.history} />
+				<Progress history={history} />
 			</div>
 		);
 	}

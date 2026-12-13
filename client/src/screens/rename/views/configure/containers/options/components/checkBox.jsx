@@ -14,14 +14,14 @@ class CheckBox extends React.Component {
 
 	render() {
 		return (
-			<div class='option checkbox'>
-				<div class='checkbox-containter'>
-					<div class='checkbox-label' onClick={this.handleClick}>
-						<i class={`material-icons ${this.state.isChecked ? 'on' : 'off'}`}>done</i>
+			<div className='option checkbox'>
+				<div className='checkbox-containter'>
+					<div className='checkbox-label' onClick={this.handleClick}>
+						<i className={`material-icons ${this.state.isChecked ? 'on' : 'off'}`}>done</i>
 					</div>
 					<input type='checkbox' defaultChecked={this.state.isChecked} />
 				</div>
-				<span class='input-name'>{this.props.name}</span>
+				<span className='input-name'>{this.props.name}</span>
 			</div>
 		);
 	}

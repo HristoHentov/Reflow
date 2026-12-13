@@ -1,3 +1,6 @@
+@use "sass:map"
+@use "@/styles/colors"
+
 #browse-messages 
   h1.message
     width: 630px
@@ -20,10 +23,10 @@
     font-size: 13px
     letter-spacing: 0.1em
     cursor: pointer
-    color: map-get($gray, 'light')
+    color: map.get(colors.$gray, 'light')
 
     &:hover
-      color: $yellow
+      color: colors.$yellow
 
   .message
     transition: 500ms transform ease, 500ms opacity ease, 0ms hover
@@ -38,7 +41,7 @@
       transform: translate(0, -50px)
 
     span
-      color: $yellow
+      color: colors.$yellow
 
 @media screen and (min-width: 1600px) and (min-height: 880px)
   #browse-messages 
