@@ -1,0 +1,75 @@
+.delete-drop
+	width: 146px
+	height: 46px
+	border: 2px solid map-get($blue, 'dark')
+	position: absolute
+	bottom: -25px
+	left: 50%
+	transform: translate(-50%, 0)
+	font-family: Esphimere
+	letter-spacing: 0.1em
+	font-size: 12px
+	text-align: center
+	line-height: 46px
+	color: #FFF
+
+	i
+		pointer-events: none
+		text-align: center
+		line-height: 46px
+		font-size: 26px
+		color: #FFF
+	
+	.drag-animation
+		background-color: map-get($blue, 'dark')
+		width: 0
+		height: 0
+		position: absolute
+		top: 50%
+		left: 50%
+		border-radius: 50%
+		transform: translate(-50%, -50%)
+		pointer-events: none
+		transition: 250ms all ease-in-out
+
+		i
+			text-align: center
+			line-height: 50px
+			visibility: hidden
+			opacity: 0
+			font-size: 50px
+			color: $yellow
+			transition: 350ms all ease-in
+
+		&.draggedOver, &.dropped
+			width: 150px
+			height: 50px
+			border-radius: 0
+
+		&.dropped
+			i
+				visibility: visible
+				opacity: 1
+				font-size: 20px
+
+@media screen and (min-width: 1600px) and (min-height: 900px)
+	.delete-drop
+		width: 186px
+		height: 46px
+		bottom: -25px
+		font-size: 13px
+		i
+			font-size: 30px
+		.drag-animation
+			&.draggedOver, &.dropped
+				width: 190px
+			&.dropped
+				i
+					font-size: 25px
+
+@media screen and (min-width: 1900px) and (min-height: 1000px)
+	.delete-drop
+		width: 221px
+		.drag-animation
+			&.draggedOver, &.dropped
+				width: 225px

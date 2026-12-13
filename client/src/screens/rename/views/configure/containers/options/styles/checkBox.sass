@@ -1,0 +1,53 @@
+#configure-options
+	.option
+		&.checkbox
+			display: flex
+			width: auto
+			height: 24px
+
+			.checkbox-containter				
+				.checkbox-label
+					background-color: map-get($blue, 'dark')
+					display: block
+					width: 24px
+					height: 24px			
+					cursor: pointer
+
+					i
+						width: 24px
+						line-height: 24px
+						text-align: center
+						font-size: 18px
+						color: $yellow
+
+						&.on
+							opacity: 1
+							visibility: visible
+						
+						&.off
+							opacity: 0
+							visibility: hidden
+				
+				input
+					display: none
+			
+			.input-name
+				position: relative
+				left: 15px
+				line-height: 24px
+
+@media screen and (min-width: 1600px) and (min-height: 900px)
+	#configure-options
+		.option
+			&.checkbox
+				height: 30px
+				.checkbox-containter				
+					.checkbox-label
+						width: 30px
+						height: 30px	
+						i
+							width: 30px
+							line-height: 30px
+							font-size: 20px		
+				.input-name
+					line-height: 30px
