@@ -1,12 +1,87 @@
-@use "sass:meta"
+// Steps sit in the title bar, between the app name and the hero.
 #progress
-	width: 46px
-	height: 600px
 	position: absolute
-	top: 50%
-	left: 0
-	transform: translate(0, -50%)
+	left: 96px
+	top: 12px
+	height: 28px
+	display: flex
+	align-items: center
+	gap: 2px
 
-@include meta.load-css('styles/_connector.sass')
-@include meta.load-css('styles/_frame.sass')
-@include meta.load-css('styles/_step.sass')
+	.progress-step
+		display: flex
+		align-items: center
+		gap: 7px
+		height: 26px
+		padding: 0 10px 0 6px
+		background: transparent
+		border: 1px solid transparent
+		border-radius: var(--radius)
+		color: var(--dim)
+		font-size: 12px
+		white-space: nowrap
+		cursor: pointer
+
+		&:disabled
+			cursor: default
+
+		.num
+			width: 18px
+			height: 18px
+			border-radius: 50%
+			border: 1px solid var(--line-hi)
+			display: inline-flex
+			align-items: center
+			justify-content: center
+			font: 600 10px var(--mono)
+
+		&.reached
+			color: var(--fg)
+			.num
+				border-color: var(--accent)
+				color: var(--accent)
+			&:not(:disabled):hover
+				color: var(--fg-hi)
+				background: var(--bg3)
+
+		&.current
+			color: var(--fg-hi)
+			background: var(--bg3)
+			border-color: var(--line)
+			.num
+				background: var(--accent)
+				border-color: var(--accent)
+				color: var(--accent-fg)
+
+		position: relative
+		& + .progress-step
+			margin-left: 16px
+			&::before
+				content: ''
+				position: absolute
+				left: -15px
+				top: 50%
+				width: 12px
+				height: 1px
+				background: var(--line-hi)
+
+	// Not much room beside the hero: show only the current step's label, and on
+	// small windows only the step numbers.
+	@media (max-width: 1599px)
+		.progress-step:not(.current)
+			padding-right: 6px
+			.label
+				display: none
+		.progress-step + .progress-step
+			margin-left: 10px
+			&::before
+				left: -10px
+				width: 8px
+	@media (max-width: 1179px)
+		.progress-step .label
+			display: none
+		.progress-step
+			padding-right: 6px
+
+#header-darwin #progress
+	left: 84px

@@ -6,6 +6,8 @@ const defaultState = {
 		message: 'Loading files...',
 	},
 	path: '',
+	source: '',
+	previewId: null,
 };
 
 export default (state = defaultState, action) => {
@@ -18,7 +20,7 @@ export default (state = defaultState, action) => {
 		case 'boolean':
 			return {
 				...state,
-				data: state.data.sort((fileA, fileB) => {
+				data: [...state.data].sort((fileA, fileB) => {
 					const compareA = fileA[action.payload.field];
 					const compareB = fileB[action.payload.field];
 					if (compareA && !compareB) return action.payload.direction == 'down' ? -1 : 1;
@@ -29,7 +31,7 @@ export default (state = defaultState, action) => {
 		case 'string':
 			return {
 				...state,
-				data: state.data.sort((fileA, fileB) => {
+				data: [...state.data].sort((fileA, fileB) => {
 					const compareA = fileA[action.payload.field].toLowerCase();
 					const compareB = fileB[action.payload.field].toLowerCase();
 					if (compareA > compareB) return action.payload.direction == 'down' ? 1 : -1;
@@ -40,6 +42,12 @@ export default (state = defaultState, action) => {
 		default:
 			return state;
 		}
+
+	case 'FILES_SET_SOURCE':
+		return { ...state, source: action.payload, previewId: null };
+
+	case 'FILES_SET_PREVIEW':
+		return { ...state, previewId: action.payload };
 
 	case 'FILES_SET_PATH':
 		return { ...state, path: action.payload };

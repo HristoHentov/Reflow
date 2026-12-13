@@ -2,30 +2,28 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
-const Step = ({ config, handleAction }) => {
+// One step in the title bar: "1 Choose folder", "2 Build names" and so on.
+// Steps already reached can be clicked to go back; the current one is highlighted.
+const Step = ({ config, label, handleAction }) => {
+	const reached = config.status === 'active';
+	const clickable = reached && !config.current && !config.disable;
 	return (
-		<div className='progress-step' style={config.style}>
-			<div className={`circle ${config.status}`}>
-				<div className={`icon ${config.status}`}>
-					<h2 className={`label ${config.status}`}>{config.iconLabel}</h2>
-				</div>
-			</div>
-			<div className='link'>
-				<div
-					className={`link-label ${config.current ? 'current' : ''} ${config.disable ? 'disable' : ''}`}
-					onClick={handleAction}
-				>
-					{config.linkLabel}
-				</div>
-				<div className={`link-slider ${config.status}`} />
-			</div>
-		</div>
+		<button
+			type='button'
+			className={`progress-step ${reached ? 'reached' : ''} ${config.current ? 'current' : ''}`}
+			disabled={!clickable}
+			onClick={handleAction}
+		>
+			<span className='num'>{config.iconLabel}</span>
+			<span className='label'>{label}</span>
+		</button>
 	);
 };
 
 Step.propTypes = {
 	config: PropTypes.object.isRequired,
 	handleAction: PropTypes.func.isRequired,
+	label: PropTypes.string.isRequired,
 };
 
 export default Step;

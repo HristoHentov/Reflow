@@ -1,100 +1,121 @@
-@use "sass:map"
-@use "sass:meta"
-@use "@/styles/colors"
-
+// Options step: one question at a time, in a compact card.
 .settings
+	background: var(--bg)
+
 	.setting-container
 		width: 100%
 		height: 100%
-		.finalize
-			width: 100%
-			height: auto
-			position: relative
-			top: 50%
-			transform: translate(0, -50%)
+		position: relative
 
-			.verify-container
-				width: 232px
-				height: auto
-				margin: auto
-				padding-top: 50px
+	.panel
+		position: absolute
+		inset: 0
+		display: flex
+		align-items: center
+		justify-content: center
+		&.active
+			opacity: 1
+			visibility: visible
+			transition: opacity 200ms ease 150ms
+		&.inactive
+			opacity: 0
+			visibility: hidden
+			transition: opacity 150ms ease
 
-				.verify
-					width: 230px
-					height: 35px
-					position: relative
-					border: 1px solid map.get(colors.$blue, 'light')
-					text-align: center
-					line-height: 35px
-					font-size: 13px
-					cursor: pointer
-					margin-bottom: 20px
+	.setting
+		width: 520px
+		max-width: calc(100% - 48px)
+		padding: 28px
+		display: flex
+		flex-direction: column
+		align-items: center
+		background: var(--bg2)
+		border: 1px solid var(--line)
+		border-radius: 10px
 
-					.option-type
-						color: #ffffff
+	.number-label
+		width: 24px
+		height: 24px
+		border-radius: 50%
+		background: var(--accent)
+		color: var(--accent-fg)
+		font: 700 12px/24px var(--mono)
+		text-align: center
 
-					.value
-						color: colors.$yellow
+	.prompt
+		margin-top: 12px
+		color: var(--fg-hi)
+		font-size: 16px
+		font-weight: 600
+		text-align: center
 
-					.edit-option
-						background-color: map.get(colors.$blue, 'light')
-						width: 230px
-						height: 35px
-						position: absolute
-						top: 0
-						left: 0
-						visibility: hidden
+	.options-container
+		margin-top: 20px
+		display: flex
+		flex-wrap: wrap
+		justify-content: center
+		gap: 10px
 
-					&:hover > .edit-option
-						visibility: visible
+	.option
+		width: 108px
+		height: 84px
+		display: flex
+		flex-direction: column
+		align-items: center
+		justify-content: center
+		gap: 6px
+		background: var(--bg)
+		border: 1px solid var(--line)
+		border-radius: 8px
+		cursor: pointer
+		i
+			font-size: 24px
+			color: var(--accent)
+		.label
+			color: var(--fg-hi)
+			font-size: 12.5px
+		&:hover
+			border-color: var(--line-hi)
+			background: var(--bg3)
+		&.active
+			border-color: var(--accent)
+			background: var(--accent-soft)
 
-			.next-to-finalize
-				width: 250px
-				height: 30px
-				margin: 50px auto
+	.verify-container
+		width: 100%
+		margin-top: 18px
+		display: flex
+		flex-direction: column
+		gap: 6px
 
-				.next-button
-					background-color: colors.$yellow
-					width: 220px
-					height: 30px
-					position: absolute
-					left: 50%
-					transform: translate(-50%, 0)
-					cursor: pointer
+	.verify
+		display: flex
+		align-items: center
+		gap: 6px
+		height: 34px
+		padding: 0 12px
+		background: var(--bg)
+		border: 1px solid var(--line)
+		border-radius: var(--radius)
+		font-size: 12.5px
+		cursor: pointer
+		.option-type
+			color: var(--dim)
+		.value
+			color: var(--fg-hi)
+			font-weight: 600
+		.edit-option
+			margin-left: auto
+			color: var(--link)
+			font-size: 12px
+			opacity: 0
+		&:hover
+			border-color: var(--line-hi)
+			.edit-option
+				opacity: 1
 
-					i
-						width: 30px
-						height: 30px
-						position: absolute
-						top: 0
-						text-align: center
-						line-height: 30px
-						color: map.get(colors.$blue, 'dark')
-						font-size: 25px
-						transition: 250ms all ease-in-out 						
-						&:nth-child(1)
-							left: 10px
-							transform: rotate(-90deg)
-						&:nth-child(3)
-							right: 10px
-							transform: rotate(90deg)
-
-					h2
-						width: 100%
-						height: 100%
-						line-height: 30px
-						text-align: center
-						font-family: Esphimere-Bold
-						color: map.get(colors.$blue, 'dark')
-						text-transform: uppercase
-						font-size: 12px
-						letter-spacing: 0.2em
-
-					&:hover > i
-						transform: rotate(0deg)
-
-
-
-		@include meta.load-css('styles/option.sass')
-		@include meta.load-css('styles/panel.sass')
-		@include meta.load-css('styles/setting.sass')
+	.rename-now
+		margin-top: 20px
+		height: 32px
+		padding: 0 18px
+		font-size: 13px

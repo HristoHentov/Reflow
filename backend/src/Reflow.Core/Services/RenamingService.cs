@@ -282,7 +282,28 @@ namespace Reflow.Core.Services
 
         public ICollection<ReflowFile> GetFiles()
         {
-            return FilesCache.Cache.FilesByName.Values;
+            return FilesCache.Cache.FilesByName.Values.OrderBy(f => f.Order).ToList();
+        }
+
+        /// <summary>
+        /// Sets the order of the files to the order the user sorted them in (a list of file ids),
+        /// then works out the new names again so numbering follows that order.
+        /// Ids not in the list keep their place after the listed ones.
+        /// </summary>
+        public bool SetFileOrder(string idsJson)
+        {
+            var ids = JsonConvert.DeserializeObject<List<int>>(idsJson) ?? new List<int>();
+            var position = 0;
+            foreach (var id in ids)
+            {
+                if (FilesCache.Cache.Files.TryGetValue(id, out var file))
+                    file.Order = position++;
+            }
+            foreach (var file in FilesCache.Cache.Files.Values.Where(f => !ids.Contains(f.Id)).OrderBy(f => f.Order))
+                file.Order = position++;
+
+            this.UpdateFiles();
+            return true;
         }
 
         public List<ReflowOption> GetSettings()

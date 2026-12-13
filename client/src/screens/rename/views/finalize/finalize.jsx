@@ -9,10 +9,6 @@ import { bindActionCreators } from 'redux';
 //Desktop shell
 import { openFolder } from '@/lib/bridge.js';
 
-//Components
-import Folder from './components/folder.jsx';
-import Progress from './components/progress.jsx';
-import Selector from './components/selector.jsx';
 
 //Actions
 import * as alert_actions from '@/shared/notifications/alert/actions';
@@ -169,16 +165,28 @@ class Settings extends React.Component {
 	};
 
 	render() {
+		const { loaded, message, progress } = this.state;
 		return (
 			<div className='rename-child finalize'>
-				<div className='renaming-container'>
-					{this.state.loaded ? (
-						<Selector handleOpenInFolder={this.handleOpenInFolder} open={this.state.openFolder} />
-					) : (
-						<Folder loading={this.state.loading} />
-					)}
-					<Progress progress={this.state.progress} message={this.state.message} />
-				</div>
+				<main className='finalize-card'>
+					<div className={`finalize-icon ${loaded ? 'done' : ''}`}>
+						{loaded ? <i className='material-icons'>check</i> : <span className='spinner' />}
+					</div>
+					<h1>{message}</h1>
+					<div className='finalize-bar'>
+						<div className='finalize-bar-fill' style={{ width: `${progress}%` }} />
+					</div>
+					<div className='finalize-percent'>{progress}%</div>
+					<button
+						type='button'
+						className='btn primary'
+						disabled={!loaded}
+						onClick={this.handleOpenInFolder}
+					>
+						<i className='material-icons'>folder_open</i>
+						Show files
+					</button>
+				</main>
 			</div>
 		);
 	}

@@ -2,20 +2,22 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
-class Tag extends React.Component {
-	render() {
-		return (
-			<div
-				className='tag'
-				onClick={this.props.applyTag.bind(this, this.props.id, this.props.type, this.props.name, this.props.options)}
-			>
-				<i className='material-icons'>style</i>
-				<h2 className='tag-name'>{this.props.name}</h2>
-				<div className={`tag-counter ${this.props.count > 1 ? 'show' : 'hide'}`}>{this.props.count}</div>
-			</div>
-		);
-	}
-}
+import { ruleInfo } from '../../../rules.js';
+
+const Tag = ({ applyTag, count, id, name, options, type }) => {
+	const info = ruleInfo(name);
+	return (
+		<button type='button' className='tag' title={`Add "${info.label}"`} onClick={() => applyTag(id, type, name, options)}>
+			<i className='material-icons tag-icon'>{info.icon}</i>
+			<span className='tag-text'>
+				<span className='tag-name'>{info.label}</span>
+				<span className='tag-hint'>{info.hint}</span>
+			</span>
+			{count > 0 && <span className='tag-counter'>{count}</span>}
+			<i className='material-icons tag-add'>add</i>
+		</button>
+	);
+};
 
 Tag.propTypes = {
 	applyTag: PropTypes.func.isRequired,

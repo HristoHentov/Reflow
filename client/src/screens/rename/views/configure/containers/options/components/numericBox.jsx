@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 
+import { prettyName } from '../../../rules.js';
+
 class NumericBox extends React.Component {
 	constructor(props) {
 		super();
@@ -32,7 +34,7 @@ class NumericBox extends React.Component {
 	render() {
 		return (
 			<div className='option numericbox'>
-				<div className='input-name'>{this.props.name}</div>
+				<div className='input-name'>{prettyName(this.props.name)}</div>
 				<div className='numericbox-container'>
 					<button className='subtract' onClick={this.handleSubtract}>
 						<i className='material-icons'>remove</i>

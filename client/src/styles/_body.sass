@@ -1,18 +1,25 @@
 body, html
-  width: 100%
-  height: 100%
-  padding: 0
-  margin: 0
-  overflow: hidden
-  -webkit-user-select: none
-  cursor: default
-  font-family: Esphimere
-  color: #FFF
+	width: 100%
+	height: 100%
+	padding: 0
+	margin: 0
+	overflow: hidden
+	-webkit-user-select: none
+	user-select: none
+	cursor: default
+	background: var(--bg)
+	color: var(--fg)
+	font: 13px/1.4 var(--ui)
+	-webkit-font-smoothing: antialiased
 
 h1, h2, h3
-  padding: 0
-  margin: 0
-  font-weight: normal
+	padding: 0
+	margin: 0
+	font-weight: normal
+
+input, select, button, textarea
+	font: inherit
+	color: inherit
 
 a, a:visited, a:active
-  text-decoration: none
+	text-decoration: none

@@ -7,11 +7,8 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
 //Desktop shell
-import { chooseFolder } from '@/lib/bridge.js';
+import { allowPreview, chooseFolder } from '@/lib/bridge.js';
 
-//Components
-import Selector from './components/selector.jsx';
-import Messages from './components/messages.jsx';
 
 //Actions
 import * as alert_actions from '@/shared/notifications/alert/actions';
@@ -38,6 +35,9 @@ class Browse extends React.Component {
 			const count = await this.reflow.fetchFilesCount();
 			this.props.actions.files.load(files);
 			this.props.actions.files.setPath(folder);
+			this.props.actions.files.setSource(folder);
+			// Previews are a nice extra: if the folder can't be opened for them, carry on without.
+			allowPreview(folder).catch(err => console.warn('No previews for this folder', err));
 			this.props.actions.tags.load(tags);
 			this.props.actions.files.setCount(count);
 			this.setState({ stage: 'configure' });
@@ -65,11 +65,49 @@ class Browse extends React.Component {
 	};
 
 	render() {
+		const { stage } = this.state;
+		const { count, path } = this.props.store.files;
 		return (
 			<div className='rename-child browse'>
-				<main>
-					<Selector handleBrowse={this.handleBrowse} handleConfigure={this.handleConfigure} stage={this.state.stage} />
-					<Messages count={this.props.store.files.count} handleBrowse={this.handleBrowse} stage={this.state.stage} />
+				<main className='browse-card'>
+					<div className={`browse-icon ${stage}`}>
+						{stage === 'loading' ? <span className='spinner' /> : <i className='material-icons'>{stage === 'configure' ? 'folder_open' : 'folder'}</i>}
+					</div>
+					{stage === 'configure' ? (
+						<>
+							<h1>
+								Found <b>{count}</b> {count === 1 ? 'file' : 'files'}
+							</h1>
+							<p className='browse-path' title={path}>
+								{path}
+							</p>
+							<div className='browse-actions'>
+								<button type='button' className='btn primary' onClick={this.handleConfigure}>
+									Next: build names
+									<i className='material-icons'>arrow_forward</i>
+								</button>
+								<button type='button' className='btn ghost' onClick={this.handleBrowse}>
+									Choose a different folder
+								</button>
+							</div>
+						</>
+					) : (
+						<>
+							<h1>{stage === 'loading' ? 'Reading the folder…' : 'Rename lots of files at once'}</h1>
+							<p>Pick a folder. You will see every new name before anything changes.</p>
+							<div className='browse-actions'>
+								<button
+									type='button'
+									className='btn primary'
+									disabled={stage === 'loading'}
+									onClick={this.handleBrowse}
+								>
+									<i className='material-icons'>folder_open</i>
+									Choose folder
+								</button>
+							</div>
+						</>
+					)}
 				</main>
 			</div>
 		);
