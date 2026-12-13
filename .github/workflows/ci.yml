@@ -13,6 +13,7 @@ jobs:
   backend:
     name: Backend (.NET 10) on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:

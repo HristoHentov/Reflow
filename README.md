@@ -1,47 +1,138 @@
+<div align="center">
+
+<img src="client/src-tauri/icons/128x128@2x.png" width="112" alt="Reflow logo" />
+
 # Reflow
 
-![icon](https://cloud.githubusercontent.com/assets/25285792/23055601/908c92d2-f49b-11e6-92f3-990c04dc624d.png)
+### Rename hundreds of files at once, without writing a single command.
 
-Reflow helps people organise their files without needing to be technical:
-rename many files at once using simple building blocks (tags), and sort files
-into folders by type or by their details.
+A friendly desktop app for bulk renaming. Snap together a name from simple building blocks,<br/>
+see every new name before anything changes, and keep a backup if you want one.
 
-It is a desktop app for Windows, macOS and Linux, built from two parts that
-both live in this repository:
+[![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](#-install)
+[![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)](#-install)
+[![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)](#-install)
+[![Tauri 2](https://img.shields.io/badge/Tauri_2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
+[![React 19](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
+[![.NET 10](https://img.shields.io/badge/.NET_10-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
+[![CI](https://img.shields.io/github/actions/workflow/status/HristoHentov/Reflow/ci.yml?branch=master&style=flat-square&label=CI)](https://github.com/HristoHentov/Reflow/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
 
-| Folder | What it is | Built with |
-| --- | --- | --- |
-| [`backend/`](backend) | The file engine: reads folders, builds new names from tags, renames, makes backups | C# on .NET 10 |
-| [`client/`](client) | The desktop app people use | JavaScript and React, packaged with Tauri 2 |
+[**Features**](#-features) · [**Install**](#-install) · [**Usage**](#-usage) · [**Development**](#-development) · [**History**](#-history)
 
-The app runs the .NET engine as a small helper program (a Tauri "sidecar") and
-talks to it from the UI.
+</div>
 
-> **History.** This repository used to hold only links (git submodules) to
-> other repositories. Their code and history now live here:
-> `backend/` comes from [Reflow-Migration](https://github.com/HristoHentov/Reflow-Migration)
-> (the .NET Core port) and `client/` from
-> [reflow-client](https://github.com/radencode/reflow-client).
-> [Reflow-API](https://github.com/HristoHentov/Reflow-API) is the original
-> .NET Framework engine; it was replaced by Reflow-Migration and is not used.
+---
 
-## What you need
+## Why Reflow?
 
-| Tool | Version | Needed for |
-| --- | --- | --- |
-| [.NET SDK](https://dotnet.microsoft.com/download) | 10.0 | backend, and the app's sidecar |
-| [Node.js](https://nodejs.org/) | 22 LTS | client |
-| [Rust](https://rustup.rs/) | stable | client (Tauri) |
-| Tauri system packages | see [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) | client (Tauri) |
+Renaming a folder full of photos, scans or downloads by hand is slow, and the usual shortcuts are scripts and
+command lines that most people never want to touch. Reflow gives you a window instead:
 
-On Linux the Tauri packages are, on Debian or Ubuntu:
+- 🧱 **Build a name from blocks.** Add a counter, keep part of the original name, add your own text, swap words.
+  Drag the blocks into the order you want.
+- 👀 **See it before it happens.** Every file shows its new name live as you change the blocks. Nothing is renamed
+  until you press the button.
+- 🛟 **Safe by default.** Make a backup copy first, and pick what happens when a new name is already taken.
+- 🔒 **Entirely local.** No account, no server, no upload. Your files never leave your computer.
+
+## ✨ Features
+
+### 🧱 Naming blocks (tags)
+
+| Block | What it does |
+|---|---|
+| **Original Name** | Keeps the file's current name, or part of it |
+| **String** | Adds your own fixed text, such as `Holiday-` |
+| **Auto Increment** | Numbers the files: start value, step, and optional leading zeros (`001`, `002`, …) |
+| **Find & Replace** | Swaps one piece of text for another, optionally whole words only |
+| **Random** | Adds a random number or letters in a range you choose |
+
+### 🛟 When a name is already taken
+
+Choose per run whether Reflow should **skip** the file, **replace** the existing one, **keep both**, or **move the
+original** to another folder. Turn on **backup** to copy every file to a folder of your choice before renaming.
+
+### 🧭 Coming next
+
+Sorting files into folders by type or by their details (date taken, size, and so on) is the next big piece of the
+plan.
+
+## 📦 Install
+
+There are no prebuilt downloads yet, so Reflow builds from source. You need **[Rust](https://rustup.rs)** (stable),
+**[Node.js](https://nodejs.org) 22.12+** and the **[.NET 10 SDK](https://dotnet.microsoft.com/download)**, plus the
+platform pieces below.
 
 ```sh
-sudo apt-get install libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
-  libayatana-appindicator3-dev librsvg2-dev
+git clone https://github.com/HristoHentov/Reflow.git
+cd Reflow/client
+npm ci
+npm run sidecar    # builds the .NET engine for this computer
+npm run build      # builds the app and an installer
 ```
 
-## Backend: build and test
+The installer ends up in `client/src-tauri/target/release/bundle/`.
+
+<details open>
+<summary><b>🪟 Windows</b></summary>
+<br/>
+
+Prerequisites:
+- Rust with the **MSVC** toolchain (the rustup default).
+- [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the **Desktop
+  development with C++** workload.
+- WebView2 Runtime. It comes with Windows 11 and current Windows 10.
+
+</details>
+
+<details>
+<summary><b>🍎 macOS</b></summary>
+<br/>
+
+Prerequisites:
+- Xcode Command Line Tools (`xcode-select --install`).
+- Rust, Node.js and the .NET 10 SDK.
+
+</details>
+
+<details>
+<summary><b>🐧 Linux</b></summary>
+<br/>
+
+Prerequisites: Rust, Node.js, the .NET 10 SDK and the WebKitGTK development packages. On Debian or Ubuntu:
+
+```sh
+sudo apt install libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+  libayatana-appindicator3-dev librsvg2-dev build-essential
+```
+
+</details>
+
+> [!TIP]
+> Full platform notes are in the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) guide.
+
+## 🚀 Usage
+
+1. **Open a folder.** Reflow lists every file in it.
+2. **Add blocks.** Pick blocks from the list, fill in their options, and drag them into order. The new names update
+   as you go.
+3. **Check the preview.** Each row shows the old name next to the new one.
+4. **Rename.** Choose backup and "name already taken" options, then press rename. A progress bar shows how far it
+   has got.
+
+## 🛠 Development
+
+```sh
+cd client
+npm install
+npm run sidecar     # publish the .NET engine into src-tauri/binaries/
+npm run dev         # the desktop app with hot reload
+npm run dev:web     # the UI alone in a normal browser, for styling work
+npm run lint
+```
+
+The engine has its own solution and tests:
 
 ```sh
 cd backend
@@ -49,37 +140,48 @@ dotnet build Reflow.sln
 dotnet test Reflow.sln
 ```
 
-`backend/global.json` pins the .NET 10 SDK. The solution has:
+<details>
+<summary><b>How it's built</b></summary>
+<br/>
 
-- `src/Reflow.Core`: the public entry point, `Reflow.Core.API.ReflowController`
-- `src/Reflow.Contract`, `src/Reflow.Models`, `src/Reflow.Data`: shared types, tag model and storage
-- `src/Reflow.Sandbox`: a console app for trying the engine against a folder
-- `tests/Reflow.Tests`: xUnit tests, which run on Windows, macOS and Linux
-
-## Client: run and build
-
-You need the .NET 10 SDK too, since the first step builds the engine.
-
-```sh
-cd client
-npm ci
-npm run sidecar        # publishes the .NET engine into src-tauri/binaries/
-npm run dev            # run the app with live reload
-npm run build          # build an installer for this OS
+```mermaid
+flowchart LR
+    UI["React UI<br/>client/src"] -- "invoke('reflow_call')" --> Shell["Rust shell<br/>client/src-tauri"]
+    Shell -- "JSON lines over stdin/stdout" --> Host["Reflow.Host (.NET 10)<br/>backend/src/Reflow.Host"]
+    Host --> Core["Reflow.Core<br/>renaming engine"]
 ```
 
-See [`client/README.md`](client/README.md) for how the UI, the Tauri shell and
-the engine fit together.
+| Layer | What |
+|---|---|
+| Desktop shell | [Tauri 2](https://tauri.app) (WebView2, WKWebView, WebKitGTK) |
+| Frontend | React 19 + Redux, built with [Vite](https://vite.dev) |
+| Engine | C# on .NET 10: `Reflow.Core` (renaming), `Reflow.Models` (blocks), `Reflow.Data` (storage), run as a Tauri sidecar by `Reflow.Host` |
+| Tests | xUnit in `backend/tests`, run on Windows, macOS and Linux by [CI](.github/workflows/ci.yml) |
 
-## Continuous integration
+| Folder | What's in it |
+|---|---|
+| [`client/`](client) | The desktop app. See [`client/README.md`](client/README.md) for how the UI, shell and engine talk. |
+| [`backend/`](backend) | The .NET engine, the sidecar host, a sandbox console app and the tests. `global.json` pins the SDK. |
+| [`.github/workflows/`](.github/workflows) | CI: builds and tests the engine, and builds the app, on all three OSes. |
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to
-`master` and every pull request, on Windows, macOS and Linux:
+</details>
 
-- **Backend**: restore, build and test with .NET 10.
-- **Client (Tauri)**: installs .NET, Node and Rust, builds the sidecar, then
-  the app. This job switches on by itself because `client/src-tauri/` exists.
+## 📜 History
 
-## License
+Reflow started in 2017 as a C# and Electron project by Hristo Hentov and Teddy Radenkov. Its code used to live in
+several repositories, and all of it, with its history, now lives here:
 
-[MIT](LICENSE)
+- `backend/` came from [Reflow-Migration](https://github.com/HristoHentov/Reflow-Migration), the .NET Core port.
+- `client/` came from [reflow-client](https://github.com/radencode/reflow-client), the original Electron app, now
+  rebuilt on Tauri.
+- [Reflow-API](https://github.com/HristoHentov/Reflow-API) is the original .NET Framework engine. It was replaced by
+  Reflow-Migration and is no longer used.
+
+## 📄 License
+
+Reflow is released under the [MIT License](LICENSE).
+
+<div align="center">
+<br/>
+<sub>Built for everyone with a Downloads folder.</sub>
+</div>
