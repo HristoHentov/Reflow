@@ -11,6 +11,7 @@ namespace Reflow.Tests
 
         public GetTagsTests()
         {
+            TestState.Reset();
             this._reflow = new ReflowController();
         }
 

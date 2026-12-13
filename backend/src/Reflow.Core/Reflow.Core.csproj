@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netcoreapp2.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Description>The core module of Reflow.</Description>
     <Copyright>Hristo Hentov &amp; Teddy Radenkov</Copyright>
     <RepositoryUrl>https://github.com/HristoHentov/Reflow-API</RepositoryUrl>
@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <PackageReference Include="HLog" Version="1.0.0" />
-    <PackageReference Include="Newtonsoft.Json" Version="11.0.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
   <ItemGroup>

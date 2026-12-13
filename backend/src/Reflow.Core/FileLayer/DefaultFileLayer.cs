@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.IO;
 using HLog.Contract;
@@ -31,7 +32,10 @@ namespace Reflow.Core.FileLayer
 
         public IEnumerable<string> GetFilesInDirectory(string directoryPath)
         {
-            return Directory.EnumerateFiles(directoryPath);
+            // Sort by name so the order is the same on every OS
+            // (NTFS lists files alphabetically, most Linux and macOS file systems do not).
+            return Directory.EnumerateFiles(directoryPath)
+                .OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
         }
 
         public bool Move(string originalDirectory, string newDirectory, string fileName, string fileType)

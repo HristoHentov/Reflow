@@ -32,3 +32,6 @@ _ReSharper*/
 packages/
 *.dll
 publish/
+
+# Test samples: fake .exe files used to check file-type detection
+!tests/Reflow.Tests/**/*.exe

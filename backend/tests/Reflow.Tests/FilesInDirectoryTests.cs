@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -19,13 +19,14 @@ namespace Reflow.Tests
 
         public FilesInDirectoryTests()
         {
+            TestState.Reset();
             _reflow = new ReflowController();
         }
 
         [Fact]
         public void Reflow_GetFilesInDirectory_Returns_All_Files_InDirectory()
         {
-            var filesDirectory = @"..\..\..\GetFilesInDirSample01";
+            var filesDirectory = TestPaths.Get("GetFilesInDirSample01");
             var reflowResult = _reflow.GetFilesInDirectory(filesDirectory).Result;
 
             var files = ParseUtils.ParseCollection<ReflowFile>(reflowResult);
@@ -45,7 +46,7 @@ namespace Reflow.Tests
         [Fact]
         public void Reflow_GetFilesInDirectory_Does_Not_Crash_On_Empty_Dir()
         {
-            var filesDirectory = @"..\..\..\GetFilesInDirSample02";
+            var filesDirectory = TestPaths.Dir("GetFilesInDirSample02");
             var reflowResult = _reflow.GetFilesInDirectory(filesDirectory).Result;
 
             var files = ParseUtils.ParseCollection<ReflowFile>(reflowResult);

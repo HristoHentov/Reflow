@@ -13,14 +13,15 @@ namespace Reflow.Tests
         private readonly ReflowController _reflow;
         public RenameFilesTests()
         {
+            TestState.Reset();
             _reflow = new ReflowController();
         }
 
         [Fact]
         public void Reflow_RenameFiles_Should_Successfully_Rename_Files()
         {
-            var filesLocation = @"..\..\..\RenameFilesSample\Files";
-            var tagJson = @"..\..\..\RenameFilesSample\AddTag.json";
+            var filesLocation = TestPaths.CopyToTemp("RenameFilesSample", "Files");
+            var tagJson = TestPaths.Get("RenameFilesSample", "AddTag.json");
 
             var filesDirectory = _reflow.GetFilesInDirectory(filesLocation);
             var addTag = _reflow.AddTag(System.IO.File.ReadAllText(tagJson));
@@ -41,9 +42,9 @@ namespace Reflow.Tests
         [Fact]
         public void Reflow_RenameFiles_SameName_DifferntTypes_CreateBackup()
         {
-            var filesLocation = @"..\..\..\RenameFilesSample\02\FilesSet";
-            var tagJson = @"..\..\..\RenameFilesSample\FindAndReplace.json";
-            var assertFolderLocation = @"D:\Projects\Reflow\tests\Reflow.Tests\RenameFilesSample\02\AssertFolder";
+            var filesLocation = TestPaths.CopyToTemp("RenameFilesSample", "02", "FilesSet");
+            var tagJson = TestPaths.Get("RenameFilesSample", "FindAndReplace.json");
+            var assertFolderLocation = TestPaths.NewTempDir();
 
             try
             {
@@ -62,17 +63,10 @@ namespace Reflow.Tests
 
                 var rename = _reflow.RenameFiles(JsonConvert.SerializeObject(settings)).Result;
             }
-            catch (System.Exception e)
-            {
-                throw e;
-            }
             finally
             {
-                var allFiles = Directory.EnumerateFiles(assertFolderLocation);
-                foreach (var file in allFiles)
-                {
-                    File.Delete(file);
-                }
+                Directory.Delete(filesLocation, true);
+                Directory.Delete(assertFolderLocation, true);
             }
         }
     }

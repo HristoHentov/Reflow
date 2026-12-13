@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.IO;
+using System.Runtime.InteropServices;
 
 namespace Reflow.Core.Utility
 {
@@ -13,7 +14,7 @@ namespace Reflow.Core.Utility
         {
             string[] attribs = new string[2];
 
-            attribs[0] = path.Substring(path.LastIndexOf(GetOsSeperator()) + 1);
+            attribs[0] = Path.GetFileName(path);
             var extensionStart = attribs[0].LastIndexOf('.');
 
             if (extensionStart == -1) // Cases where the file does not have an extension

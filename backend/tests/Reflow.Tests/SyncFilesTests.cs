@@ -11,14 +11,15 @@ namespace Reflow.Tests
 
         public SyncFilesTests()
         {
+            TestState.Reset();
             this._reflow = new ReflowController();
         }
 
         [Fact]
         public void Reflow_SyncFiles_Should_Correctly_Update_Files()
         {
-            var filesDirectory = @"..\..\..\GetFilesInDirSample01";
-            string update = File.ReadAllText(@"..\..\..\SyncFilesUpdates\SyncFiles.json");
+            var filesDirectory = TestPaths.Get("GetFilesInDirSample01");
+            string update = File.ReadAllText(TestPaths.Get("SyncFilesUpdates", "SyncFiles.json"));
 
             var initial = this._reflow.GetFilesInDirectory(filesDirectory).Result;
 

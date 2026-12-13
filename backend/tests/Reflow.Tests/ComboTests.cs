@@ -13,15 +13,16 @@ namespace Reflow.Tests
 
         public ComboTests()
         {
+            TestState.Reset();
             this._reflow = new ReflowController();
         }
 
         [Fact]
         public void Reflow_WorkflowTest_01()
         {
-            var filesLocation = @"..\..\..\ComboSamples\01\Files";
-            var tagJson = @"..\..\..\ComboSamples\01\AddTag.json";
-            var updateJson = @"..\..\..\ComboSamples\01\UpdateTag.json";
+            var filesLocation = TestPaths.Get("ComboSamples", "01", "Files");
+            var tagJson = TestPaths.Get("ComboSamples", "01", "AddTag.json");
+            var updateJson = TestPaths.Get("ComboSamples", "01", "UpdateTag.json");
 
             var filesDirectory = _reflow.GetFilesInDirectory(filesLocation);
             var addTag = _reflow.AddTag(System.IO.File.ReadAllText(tagJson));
@@ -41,10 +42,10 @@ namespace Reflow.Tests
         [Fact]
         public void Reflow_WorkFlowTest_02()
         {
-            var filesLocation = @"..\..\..\ComboSamples\02\Files";
-            var tagJson = @"..\..\..\ComboSamples\02\AddTag.json";
-            var anotherTagJson = @"..\..\..\ComboSamples\02\AnotherTag.json";
-            var updateJson = @"..\..\..\ComboSamples\02\UpdateTag.json";
+            var filesLocation = TestPaths.Get("ComboSamples", "02", "Files");
+            var tagJson = TestPaths.Get("ComboSamples", "02", "AddTag.json");
+            var anotherTagJson = TestPaths.Get("ComboSamples", "02", "AnotherTag.json");
+            var updateJson = TestPaths.Get("ComboSamples", "02", "UpdateTag.json");
 
             var filesDirectory = _reflow.GetFilesInDirectory(filesLocation);
 

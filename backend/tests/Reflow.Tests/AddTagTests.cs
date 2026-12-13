@@ -11,13 +11,14 @@ namespace Reflow.Tests
 
         public AddTagTests()
         {
+            TestState.Reset();
             this._reflow = new ReflowController();
         }
 
         [Fact]
         public void Reflow_UpdateTagData_Should_Correctly_Update_Tag()
         {
-            string update = File.ReadAllText(@"..\..\..\AddTagUpdates\01.json");
+            string update = File.ReadAllText(TestPaths.Get("AddTagUpdates", "01.json"));
 
             var apiResponse = this._reflow.AddTag(update).Result;
 

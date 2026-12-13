@@ -10,8 +10,8 @@ namespace Reflow.Sandbox
     {
         static void Main(string[] args)
         {
-            string path = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\"));
-            string fileDir = @"C:\Users\Hentov\Desktop\testcount";
+            string path = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", ".."));
+            string fileDir = args.Length > 0 ? args[0] : Directory.GetCurrentDirectory();
 
             AppDomain.CurrentDomain.SetData("DataDirectory", path);
             Console.WriteLine(path);
