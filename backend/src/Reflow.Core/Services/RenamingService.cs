@@ -151,7 +151,7 @@ namespace Reflow.Core.Services
             return FilesCache.Cache.Size;
         }
 
-        public async Task<string> RenameFiles(string settingsJson)
+        public string RenameFiles(string settingsJson)
         {
             var settings = _importer.ParseSettings(settingsJson);
             if (settings.CreateBackup)
@@ -181,7 +181,7 @@ namespace Reflow.Core.Services
                 if (shouldBreak)
                     break;
 
-                await Task.Run(() => RenameFile(file.OriginalName, file.NewName, file.Type));
+                RenameFile(file.OriginalName, file.NewName, file.Type);
                 FileProgress.Instance.UpdateProgress();
             }
 
