@@ -29,7 +29,7 @@ jobs:
       - run: dotnet build Reflow.sln --configuration Release --no-restore
       - run: dotnet test Reflow.sln --configuration Release --no-build --verbosity normal
 
-  # The client is moving from Electron to Tauri. The Tauri job turns on by
+  # The Tauri job turns on by
   # itself once client/src-tauri/Cargo.toml exists, so there is nothing to flip.
   # (hashFiles() can't be used in a job-level `if`, hence this small job.)
   detect-client:
