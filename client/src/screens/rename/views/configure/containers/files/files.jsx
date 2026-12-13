@@ -23,7 +23,7 @@ import { syncFileOrder } from '../../preview.js';
 
 const ROW_HEIGHT = 26;
 
-// Last part of a folder path, for the narrow space left of the hero.
+// Last part of a folder path; the full path shows on hover.
 const folderName = path => (path ? path.split(/[\\/]/).filter(Boolean).pop() || path : 'Files');
 
 // Middle pane: every file with its current and new name. Fills whatever space the window gives it.

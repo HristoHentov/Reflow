@@ -10,12 +10,13 @@
 		display: grid
 		// Equal side columns keep the file list centred under the hero.
 		grid-template-columns: 280px minmax(0, 1fr) 280px
-		// Shows through the curved cut above the file list, matching the title bar
-		background: var(--bg2)
+		// Recessed negative space: the band under the title bar and the curved channel
+		// around the hero both show this darker colour.
+		background: var(--gap)
 		// Pulled down below the title bar, leaving room around the hero
-		padding-top: 28px
+		padding-top: 32px
 		@media (max-width: 1279px)
-			padding-top: 20px
+			padding-top: 24px
 		@media (max-width: 1180px)
 			grid-template-columns: 236px minmax(0, 1fr) 236px
 
@@ -121,23 +122,23 @@
 	#configure-files
 		background: var(--bg)
 		// Cut the top edge along the hero's curve (a 350px circle centred 270px above the
-		// window, see shared/hero), leaving a 22px channel of empty space. The pane starts 68px
-		// down (40px title bar + 28px). Only the toolbar meets the curve; the column headers and rows sit below it.
-		-webkit-mask: radial-gradient(circle 372px at 50% var(--hero-y), transparent 371.5px, #000 372px)
-		mask: radial-gradient(circle 372px at 50% var(--hero-y), transparent 371.5px, #000 372px)
-		--hero-y: -338px
+		// window, see shared/hero), leaving a 30px channel of empty space. The pane starts 72px
+		// down (40px title bar + 32px); only the toolbar meets the curve. Only the toolbar meets the curve; the column headers and rows sit below it.
+		-webkit-mask: radial-gradient(circle 380px at 50% var(--hero-y), transparent 379.5px, #000 380px)
+		mask: radial-gradient(circle 380px at 50% var(--hero-y), transparent 379.5px, #000 380px)
+		--hero-y: -342px
 		@media (max-width: 1279px)
-			--hero-y: -330px
+			--hero-y: -334px
 		position: relative
 		// A thin line along the curved edge
 		&::before
 			content: ''
 			position: absolute
 			z-index: 2
-			left: calc(50% - 373px)
-			top: calc(var(--hero-y) - 373px)
-			width: 746px
-			height: 746px
+			left: calc(50% - 381px)
+			top: calc(var(--hero-y) - 381px)
+			width: 762px
+			height: 762px
 			border-radius: 50%
 			border: 1px solid var(--line-hi)
 			pointer-events: none
@@ -145,9 +146,10 @@
 		.files-toolbar
 			display: flex
 			gap: 8px
-			height: 50px
+			height: 54px
 			align-items: center
-			padding: 0 4px 0 12px
+			padding: 4px 4px 0 12px
+			background: var(--bg2)
 			border-top: 1px solid var(--line-hi)
 			border-bottom: 1px solid var(--line)
 			flex: none
@@ -173,10 +175,10 @@
 			// Keeps the middle clear for the hero's curve
 			.hero-gap
 				flex: none
-				width: 280px
-			// Too narrow to fit beside the curve: drop the bar's contents below it instead
+				width: 290px
+			// Too narrow to fit beside the curve: drop the bar's contents below it
 			@media (max-width: 1279px)
-				height: 78px
+				height: 86px
 				align-items: flex-end
 				padding-bottom: 9px
 				.hero-gap
