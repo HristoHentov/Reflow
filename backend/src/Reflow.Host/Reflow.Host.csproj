@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Reflow.Host</AssemblyName>
+    <RootNamespace>Reflow.Host</RootNamespace>
+    <Description>Local process that exposes Reflow.Core to the Electron client over stdin/stdout.</Description>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Reflow.Core\Reflow.Core.csproj" />
+  </ItemGroup>
+
+</Project>

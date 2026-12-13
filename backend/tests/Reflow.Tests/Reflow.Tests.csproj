@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentAssertions" Version="7.2.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="GetFilesInDirSample01\" />
+    <Folder Include="RenameFilesSample\02\FilesSet\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Reflow.Contract\Reflow.Contract.csproj" />
+    <ProjectReference Include="..\..\src\Reflow.Core\Reflow.Core.csproj" />
+    <ProjectReference Include="..\..\src\Reflow.Data\Reflow.Data.csproj" />
+    <ProjectReference Include="..\..\src\Reflow.Models\Reflow.Models.csproj" />
+  </ItemGroup>
+
+</Project>
