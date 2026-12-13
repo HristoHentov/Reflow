@@ -4,16 +4,27 @@
 	width: 100%
 	// The hero semicircle hangs from the top centre and overlaps the screen below;
 	// the file list curves around it.
-	height: 40px
+	height: 52px
 	z-index: 5
-	background: var(--bg2)
-	border-bottom: 1px solid var(--line)
+	// The bar's background curves away from the hero ring (a 350px circle centred 270px
+	// above the window, see shared/hero), leaving a 12px gap with a thin line along it.
+	background: transparent
+	border-bottom: 0
+	&::before
+		content: ''
+		position: absolute
+		inset: 0
+		z-index: -1
+		border-bottom: 1px solid var(--line)
+		background: radial-gradient(circle 364px at 50% -270px, transparent 361.5px, var(--line-hi) 362px, var(--line-hi) 363px, transparent 363.5px) no-repeat, var(--bg2)
+		-webkit-mask: radial-gradient(circle 362px at 50% -270px, transparent 361.5px, #000 362px)
+		mask: radial-gradient(circle 362px at 50% -270px, transparent 361.5px, #000 362px)
 
 	#title
 		position: absolute
 		left: 0
 		top: 0
-		height: 40px
+		height: 52px
 		display: flex
 		align-items: center
 		gap: 8px
@@ -29,9 +40,9 @@
 
 	#controls
 		position: absolute
-		top: 0
+		top: 6px
 		right: 0
-		height: 36px
+		height: 40px
 		display: flex
 
 	.control-button

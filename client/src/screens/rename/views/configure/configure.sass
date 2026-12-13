@@ -122,13 +122,13 @@
 	#configure-files
 		background: var(--bg)
 		// Cut the top edge along the hero's curve (a 350px circle centred 270px above the
-		// window, see shared/hero), leaving a 30px channel of empty space. The pane starts 72px
-		// down (40px title bar + 32px); only the toolbar meets the curve. Only the toolbar meets the curve; the column headers and rows sit below it.
+		// window, see shared/hero), leaving a 30px channel of empty space. The pane starts 84px
+		// down (52px title bar + 32px); only the toolbar meets the curve. Only the toolbar meets the curve; the column headers and rows sit below it.
 		-webkit-mask: radial-gradient(circle 380px at 50% var(--hero-y), transparent 379.5px, #000 380px)
 		mask: radial-gradient(circle 380px at 50% var(--hero-y), transparent 379.5px, #000 380px)
-		--hero-y: -342px
+		--hero-y: -354px
 		@media (max-width: 1279px)
-			--hero-y: -334px
+			--hero-y: -346px
 
 		.files-toolbar
 			display: flex
