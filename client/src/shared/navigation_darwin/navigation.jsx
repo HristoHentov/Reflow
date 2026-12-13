@@ -7,12 +7,14 @@ import { dragWindow } from '@/lib/bridge.js';
 
 //Components
 import Controls from './components/controls.jsx';
+import Hero from '@/shared/hero/hero.jsx';
 import Progress from '@/shared/progress';
 
 const Header = ({ history }) => {
 	return (
 		<div id='header-darwin' onMouseDown={dragWindow}>
 			<Controls />
+			<Hero history={history} />
 			<Progress history={history} />
 		</div>
 	);

@@ -1,5 +1,5 @@
 // Everything the UI needs from the desktop shell (Tauri) goes through this module.
-import { invoke } from '@tauri-apps/api/core';
+import { convertFileSrc, invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { open } from '@tauri-apps/plugin-dialog';
 import { openPath } from '@tauri-apps/plugin-opener';
@@ -27,4 +27,14 @@ export const dragWindow = event => {
 	if (event.button !== 0 || event.target.closest('#controls, .link, button, a, input')) return;
 	if (event.detail === 2) appWindow().toggleMaximize();
 	else appWindow().startDragging();
+};
+
+// File previews: the window may only read files in the folder the user picked.
+export const allowPreview = path => invoke('allow_preview', { path });
+
+// A URL the window can load to show a file (image, video) from that folder.
+export const previewUrl = (folder, fileName) => {
+	const sep = folder.includes('\\') && !folder.includes('/') ? '\\' : '/';
+	const base = folder.endsWith(sep) ? folder.slice(0, -1) : folder;
+	return convertFileSrc(`${base}${sep}${fileName}`);
 };

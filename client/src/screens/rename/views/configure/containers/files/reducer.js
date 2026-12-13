@@ -6,6 +6,8 @@ const defaultState = {
 		message: 'Loading files...',
 	},
 	path: '',
+	source: '',
+	previewId: null,
 };
 
 export default (state = defaultState, action) => {
@@ -40,6 +42,12 @@ export default (state = defaultState, action) => {
 		default:
 			return state;
 		}
+
+	case 'FILES_SET_SOURCE':
+		return { ...state, source: action.payload, previewId: null };
+
+	case 'FILES_SET_PREVIEW':
+		return { ...state, previewId: action.payload };
 
 	case 'FILES_SET_PATH':
 		return { ...state, path: action.payload };

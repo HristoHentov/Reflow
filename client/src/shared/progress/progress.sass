@@ -1,9 +1,9 @@
+// Steps sit in the lower left of the title bar, beside the hero.
 #progress
 	position: absolute
-	left: 50%
-	top: 0
-	height: 100%
-	transform: translateX(-50%)
+	left: 10px
+	bottom: 8px
+	height: 28px
 	display: flex
 	align-items: center
 	gap: 2px
@@ -64,3 +64,15 @@
 				width: 12px
 				height: 1px
 				background: var(--line-hi)
+
+	// Not enough room beside the hero for every label: show only the current one.
+	@media (max-width: 1399px)
+		.progress-step:not(.current)
+			padding-right: 6px
+			.label
+				display: none
+		.progress-step + .progress-step
+			margin-left: 10px
+			&::before
+				left: -10px
+				width: 8px

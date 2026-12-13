@@ -54,7 +54,9 @@
 
 	// ---------- left: rules to add ----------
 	#configure-tags
-		border-right: 1px solid var(--line)
+		flex: none
+		.pane-hint
+			margin-top: 6px
 
 		.tag-list
 			display: flex
@@ -153,6 +155,9 @@
 			&.excluded
 				.original, .new, .size, .pill
 					opacity: 0.45
+			&.previewed
+				background: var(--accent-soft)
+				box-shadow: inset 2px 0 0 var(--accent)
 
 			&.header
 				height: 28px
@@ -268,13 +273,70 @@
 				border-radius: 50%
 				animation: reflow-spin 0.8s linear infinite
 
+	// ---------- left, bottom: preview of the picked file ----------
+	#configure-preview
+		flex: 1
+		min-height: 0
+		border-top: 1px solid var(--line)
+		.preview-body
+			flex: 1
+			min-height: 0
+			display: flex
+			flex-direction: column
+			padding: 10px
+			gap: 10px
+		.preview-media
+			flex: 1
+			min-height: 90px
+			display: flex
+			align-items: center
+			justify-content: center
+			background: var(--bg) repeating-conic-gradient(#1f242b 0% 25%, transparent 0% 50%) 0 0 / 16px 16px
+			border: 1px solid var(--line)
+			border-radius: var(--radius)
+			overflow: hidden
+			img, video
+				max-width: 100%
+				max-height: 100%
+				object-fit: contain
+				display: block
+		.preview-icon
+			display: flex
+			flex-direction: column
+			align-items: center
+			gap: 8px
+			.material-icons
+				font-size: 44px
+				color: var(--dim)
+		.preview-details
+			margin: 0
+			display: grid
+			grid-template-columns: auto minmax(0, 1fr)
+			gap: 3px 10px
+			font-size: 12px
+			flex: none
+			dt
+				color: var(--dim)
+			dd
+				margin: 0
+				color: var(--fg)
+				overflow: hidden
+				text-overflow: ellipsis
+				white-space: nowrap
+				&.new
+					color: var(--fg-hi)
+
 	// ---------- right: name chain and settings ----------
 	.configure-side
 		display: flex
 		flex-direction: column
 		min-height: 0
-		border-left: 1px solid var(--line)
+		min-width: 0
 		background: var(--bg2)
+		&.left
+			border-right: 1px solid var(--line)
+		&.right
+			border-left: 1px solid var(--line)
 		#configure-attributes
 			flex: 0 1 auto
 			max-height: 60%

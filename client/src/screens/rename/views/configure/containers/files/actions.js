@@ -68,3 +68,19 @@ export function clearData() {
 		type: 'FILES_CLEAR_DATA',
 	};
 }
+
+// The folder the files were read from (the preview reads from here).
+export function setSource(path) {
+	return {
+		type: 'FILES_SET_SOURCE',
+		payload: path,
+	};
+}
+
+// The file shown in the preview pane.
+export function setPreview(id) {
+	return {
+		type: 'FILES_SET_PREVIEW',
+		payload: id,
+	};
+}

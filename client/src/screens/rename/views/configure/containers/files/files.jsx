@@ -31,11 +31,14 @@ class Files extends React.Component {
 
 	renderRow = (files, { index, key, style }) => {
 		const file = files[index];
+		const previewId = this.props.store.files.previewId ?? this.props.store.files.data[0]?.id;
 		return (
 			<div key={key} style={style}>
 				<File
 					id={file.id}
 					isSelected={file.isSelected}
+					isPreviewed={file.id === previewId}
+					showPreview={this.props.actions.files.setPreview}
 					newName={file.newName}
 					originalName={file.originalName}
 					size={file.size}
@@ -47,7 +50,7 @@ class Files extends React.Component {
 	};
 
 	render() {
-		const { data, loader, path } = this.props.store.files;
+		const { data, loader, path, previewId } = this.props.store.files;
 		const keyword = this.state.keyword.toLowerCase();
 		const files = keyword ? data.filter(file => file.originalName.toLowerCase().includes(keyword)) : data;
 		return (
@@ -76,6 +79,7 @@ class Files extends React.Component {
 								rowRenderer={params => this.renderRow(files, params)}
 								// Redraw the rows when the names change, not only when the count does
 								data={data}
+								previewId={previewId}
 								noRowsRenderer={() => <div className='files-empty'>No files match your search.</div>}
 							/>
 						)}

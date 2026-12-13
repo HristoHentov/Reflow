@@ -10,14 +10,16 @@ import { bindActionCreators } from 'redux';
 import Attributes from './containers/attributes';
 import Files from './containers/files';
 import Options from './containers/options';
+import Preview from './containers/preview/preview.jsx';
 import Tags from './containers/tags';
 
 //Actions
 import * as alert_actions from '@/shared/notifications/alert/actions';
 import * as progress_actions from '@/shared/progress/actions';
 
-// Three panes, like a desktop editor: rules to add on the left, the files and their
-// new names in the middle, and the name recipe with the selected rule's settings on the right.
+// Three columns, like a desktop editor: rules to add and a preview of the picked file on the
+// left, the files and their new names in the middle, and the name recipe with the selected
+// rule's settings on the right.
 class Configure extends React.Component {
 	goToSettings = () => {
 		this.props.actions.progress.progressToSettings('up');
@@ -58,9 +60,12 @@ class Configure extends React.Component {
 		return (
 			<div className='rename-child configure'>
 				<div className='configure-grid'>
-					<Tags />
+					<aside className='configure-side left'>
+						<Tags />
+						<Preview />
+					</aside>
 					<Files />
-					<aside className='configure-side'>
+					<aside className='configure-side right'>
 						<Attributes />
 						<Options />
 					</aside>

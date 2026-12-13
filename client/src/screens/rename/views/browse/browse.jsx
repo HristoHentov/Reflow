@@ -7,7 +7,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
 //Desktop shell
-import { chooseFolder } from '@/lib/bridge.js';
+import { allowPreview, chooseFolder } from '@/lib/bridge.js';
 
 
 //Actions
@@ -35,6 +35,9 @@ class Browse extends React.Component {
 			const count = await this.reflow.fetchFilesCount();
 			this.props.actions.files.load(files);
 			this.props.actions.files.setPath(folder);
+			this.props.actions.files.setSource(folder);
+			// Previews are a nice extra: if the folder can't be opened for them, carry on without.
+			allowPreview(folder).catch(err => console.warn('No previews for this folder', err));
 			this.props.actions.tags.load(tags);
 			this.props.actions.files.setCount(count);
 			this.setState({ stage: 'configure' });

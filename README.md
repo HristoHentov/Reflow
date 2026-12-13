@@ -22,7 +22,7 @@ see every new name before anything changes, and keep a backup if you want one.
 
 <br/>
 
-<img src="docs/screenshots/configure.png" alt="Reflow: rules on the left, every file with its new name in the middle, and the new name built as a chain of rules on the right" width="900" />
+<img src="docs/screenshots/configure.png" alt="Reflow: rules and a preview of the picked file on the left, every file with its new name in the middle, and the new name built as a chain of rules on the right" width="900" />
 
 </div>
 
@@ -121,7 +121,7 @@ sudo apt install libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
 1. **Choose a folder.** Reflow lists every file in it.
 2. **Build the new name.** Click rules on the left to add them. They join up on the right as a chain, in order:
    click one to change its settings, drag it or use the arrows to reorder, and remove it with ×. Every file's new
-   name updates as you go.
+   name updates as you go. Click a file to preview it on the left.
 3. **Pick the options.** Keep a backup copy or not, and what to do when a new name is already taken.
 4. **Rename.** A progress bar shows how far it has got, then **Show files** opens the folder.
 
