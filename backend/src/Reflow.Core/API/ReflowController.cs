@@ -115,6 +115,15 @@ namespace Reflow.Core.API
         }
 
         /// <summary>
+        /// Sets the order of the files (a JSON array of file ids, top to bottom), so numbering
+        /// rules count down the list the way the user sorted it.
+        /// </summary>
+        public async Task<object> SetFileOrder(object json)
+        {
+            return _renamingController.SetFileOrder(json.ToString());
+        }
+
+        /// <summary>
         /// Updates the stucture of the renaming tags. Use this to add/remove/swap tag.
         /// </summary>
         /// <param name="json">A json, describing the order of the tags.</param>

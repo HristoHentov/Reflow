@@ -1,8 +1,8 @@
-// Steps sit in the lower left of the title bar, beside the hero.
+// Steps sit in the title bar, between the app name and the hero.
 #progress
 	position: absolute
-	left: 10px
-	bottom: 8px
+	left: 96px
+	top: 6px
 	height: 28px
 	display: flex
 	align-items: center
@@ -65,8 +65,9 @@
 				height: 1px
 				background: var(--line-hi)
 
-	// Not enough room beside the hero for every label: show only the current one.
-	@media (max-width: 1399px)
+	// Not much room beside the hero: show only the current step's label, and on
+	// small windows only the step numbers.
+	@media (max-width: 1599px)
 		.progress-step:not(.current)
 			padding-right: 6px
 			.label
@@ -76,3 +77,11 @@
 			&::before
 				left: -10px
 				width: 8px
+	@media (max-width: 1179px)
+		.progress-step .label
+			display: none
+		.progress-step
+			padding-right: 6px
+
+#header-darwin #progress
+	left: 84px

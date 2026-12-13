@@ -18,7 +18,13 @@ import Sorts from './components/sorts.jsx';
 //Actions
 import * as files_actions from './actions';
 
+//Helpers
+import { syncFileOrder } from '../../preview.js';
+
 const ROW_HEIGHT = 26;
+
+// Last part of a folder path, for the narrow space left of the hero.
+const folderName = path => (path ? path.split(/[\\/]/).filter(Boolean).pop() || path : 'Files');
 
 // Middle pane: every file with its current and new name. Fills whatever space the window gives it.
 class Files extends React.Component {
@@ -26,6 +32,12 @@ class Files extends React.Component {
 		super();
 		this.state = { keyword: '' };
 	}
+
+	// Sort the list, then number the files in that order.
+	sortFiles = (type, direction, field) => {
+		this.props.actions.files.sort(type, direction, field);
+		syncFileOrder();
+	};
 
 	searchFiles = evt => this.setState({ keyword: evt.target.value });
 
@@ -58,14 +70,17 @@ class Files extends React.Component {
 				<div className='files-toolbar'>
 					<div className='files-path' title={path}>
 						<i className='material-icons'>folder</i>
-						<span>{path || 'Files'}</span>
+						<span>{folderName(path)}</span>
 					</div>
-					<div className='pane-search'>
-						<i className='material-icons'>search</i>
-						<input type='text' placeholder='Search files' onChange={this.searchFiles} />
+					<div className='hero-gap' />
+					<div className='toolbar-right'>
+						<div className='pane-search'>
+							<i className='material-icons'>search</i>
+							<input type='text' placeholder='Search files' onChange={this.searchFiles} />
+						</div>
 					</div>
 				</div>
-				<Sorts sortFiles={this.props.actions.files.sort} />
+				<Sorts sortFiles={this.sortFiles} />
 				<div className='files-body'>
 					{loader.isLoading && <Loader message={loader.message} />}
 					<AutoSize>

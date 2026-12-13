@@ -16,6 +16,7 @@ public sealed class Dispatcher
             ["GetFilesInDirectory"] = p => controller.GetFilesInDirectory(p ?? ""),
             ["GetFilesCount"] = controller.GetFilesCount,
             ["GetFiles"] = controller.GetFiles,
+            ["SetFileOrder"] = p => controller.SetFileOrder(p ?? "[]"),
             ["SyncFiles"] = p => controller.SyncFiles(p ?? "[]"),
             ["GetTags"] = controller.GetTags,
             ["GetFilters"] = controller.GetFilters,

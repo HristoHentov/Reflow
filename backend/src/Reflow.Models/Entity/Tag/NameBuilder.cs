@@ -30,7 +30,8 @@ namespace Reflow.Models.Entity.Tag
             {
                 tag.BeginResolve();
             }
-            foreach (var file in files)
+            // In the order the user sees the files, so numbers run down the list.
+            foreach (var file in files.OrderBy(f => f.Value.Order))
             {
                 foreach (var tag in Tags)
                 {

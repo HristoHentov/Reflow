@@ -16,6 +16,7 @@ export default class APIController {
 	fetchFilesInDirectory = path => invoke('GetFilesInDirectory', path);
 	fetchFilesCount = () => invoke('GetFilesCount');
 	fetchFiles = () => invoke('GetFiles');
+	setFileOrder = ids => invoke('SetFileOrder', asJson(ids));
 	syncFiles = files => invoke('SyncFiles', asJson(files));
 	fetchTags = () => invoke('GetTags');
 	updateTagsStructure = tags => invoke('UpdateTagsStructure', asJson(tags));

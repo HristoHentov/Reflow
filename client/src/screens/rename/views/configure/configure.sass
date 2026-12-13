@@ -8,9 +8,12 @@
 		flex: 1
 		min-height: 0
 		display: grid
-		grid-template-columns: 240px minmax(0, 1fr) 320px
+		// Equal side columns keep the file list centred under the hero.
+		grid-template-columns: 280px minmax(0, 1fr) 280px
+		// Shows through the curved cut above the file list, matching the title bar
+		background: var(--bg2)
 		@media (max-width: 1180px)
-			grid-template-columns: 190px minmax(0, 1fr) 260px
+			grid-template-columns: 236px minmax(0, 1fr) 236px
 
 	.pane
 		display: flex
@@ -113,19 +116,40 @@
 	// ---------- middle: the files ----------
 	#configure-files
 		background: var(--bg)
+		// Cut the top edge along the hero's curve (a 350px circle centred 270px above the
+		// window, see shared/hero), leaving a 6px channel. The pane starts 40px down.
+		-webkit-mask: radial-gradient(circle 356px at 50% -310px, transparent 355.5px, #000 356px)
+		mask: radial-gradient(circle 356px at 50% -310px, transparent 355.5px, #000 356px)
+		position: relative
+		// A thin line along the curved edge
+		&::before
+			content: ''
+			position: absolute
+			z-index: 2
+			left: calc(50% - 357px)
+			top: -667px
+			width: 714px
+			height: 714px
+			border-radius: 50%
+			border: 1px solid var(--line-hi)
+			pointer-events: none
 
 		.files-toolbar
 			display: flex
 			align-items: center
 			gap: 8px
-			height: 44px
-			padding: 0 4px 0 12px
-			background: var(--bg2)
+			height: 50px
+			padding: 6px 4px 0 12px
+			border-top: 1px solid var(--line-hi)
 			border-bottom: 1px solid var(--line)
 			flex: none
-			.files-path
-				flex: 1
+			.files-path, .toolbar-right
+				flex: 1 1 0
 				min-width: 0
+			.toolbar-right
+				display: flex
+				justify-content: flex-end
+			.files-path
 				display: flex
 				align-items: center
 				gap: 6px
@@ -138,9 +162,21 @@
 				.material-icons
 					font-size: 16px
 					color: var(--accent)
+			// Keeps the middle clear for the hero's curve
+			.hero-gap
+				flex: none
+				width: 356px
+			// Too narrow to fit beside the curve: drop the bar's contents below it instead
+			@media (max-width: 1279px)
+				height: 88px
+				align-items: flex-end
+				padding-bottom: 9px
+				.hero-gap
+					width: 0
 			.pane-search
-				width: 40%
+				width: 100%
 				max-width: 240px
+				margin: 0
 
 		.file-row
 			display: flex

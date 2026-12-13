@@ -56,6 +56,8 @@ namespace Reflow.Core.Controllers
 
         public string GetFiles() => this.SafeExecute(_service.GetFiles);
 
+        public string SetFileOrder(string idsJson) => this.SafeExecute(_service.SetFileOrder, idsJson);
+
         public string GetSettings() => this.SafeExecute(_service.GetSettings);
 
         public string GetProgress() => this.SafeExecute(_service.GetProgress);

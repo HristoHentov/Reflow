@@ -17,9 +17,13 @@ namespace Reflow.Contract.DTO
             this.Size = Size.Parse(size);
             this.Selected = selected;
             this.FullName = originalName + type;
+            this.Order = id;
         }
 
         public int Id { get; }
+
+        /// <summary>Position in the list the user sees. Numbering rules count in this order.</summary>
+        public int Order { get; set; }
 
         public string OriginalName { get; }
 

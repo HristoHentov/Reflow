@@ -57,3 +57,7 @@ export const syncRules = () =>
 			}))
 		)
 	);
+
+// Tells the backend the order the list is sorted in, so numbering runs down the list.
+export const syncFileOrder = () =>
+	withPreview(api => api.setFileOrder(store.getState().rename.files.data.map(file => file.id)));
