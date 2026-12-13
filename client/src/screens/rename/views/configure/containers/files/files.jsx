@@ -1,5 +1,6 @@
 //React modules
 import PropTypes from 'prop-types';
+import CurveCut from '@/shared/curve-cut.jsx';
 import React from 'react';
 
 //Redux modules
@@ -68,6 +69,7 @@ class Files extends React.Component {
 		return (
 			<section id='configure-files' className='pane'>
 				<div className='files-toolbar'>
+					<CurveCut edge='top' radius={372} />
 					<div className='files-path' title={path}>
 						<i className='material-icons'>folder</i>
 						<span>{folderName(path)}</span>

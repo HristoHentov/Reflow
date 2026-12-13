@@ -1,5 +1,6 @@
 //React modules
 import PropTypes from 'prop-types';
+import CurveCut from '@/shared/curve-cut.jsx';
 import React from 'react';
 
 //Desktop shell
@@ -14,6 +15,7 @@ import Title from './components/title.jsx';
 const Header = ({ history }) => {
 	return (
 		<div id='header-win32' onMouseDown={dragWindow}>
+			<CurveCut edge='bottom' radius={356} line='var(--line)' />
 			<Title />
 			<Hero history={history} />
 			<Progress history={history} />

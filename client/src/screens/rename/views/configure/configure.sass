@@ -14,9 +14,9 @@
 		// around the hero both show this darker colour.
 		background: var(--gap)
 		// Pulled down below the title bar, leaving room around the hero
-		padding-top: 32px
+		padding-top: 24px
 		@media (max-width: 1279px)
-			padding-top: 24px
+			padding-top: 18px
 		@media (max-width: 1180px)
 			grid-template-columns: 236px minmax(0, 1fr) 236px
 
@@ -120,15 +120,13 @@
 
 	// ---------- middle: the files ----------
 	#configure-files
-		background: var(--bg)
-		// Cut the top edge along the hero's curve (a 350px circle centred 270px above the
-		// window, see shared/hero), leaving a 30px channel of empty space. The pane starts 84px
-		// down (52px title bar + 32px); only the toolbar meets the curve. Only the toolbar meets the curve; the column headers and rows sit below it.
-		-webkit-mask: radial-gradient(circle 380px at 50% var(--hero-y), transparent 379.5px, #000 380px)
-		mask: radial-gradient(circle 380px at 50% var(--hero-y), transparent 379.5px, #000 380px)
-		--hero-y: -354px
-		@media (max-width: 1279px)
-			--hero-y: -346px
+		// The toolbar is cut around the hero ring by <CurveCut>; everything below it
+		// is plain, so only the parts under the toolbar get a background.
+		background: transparent
+		> :not(.files-toolbar)
+			background: var(--bg)
+		.files-body
+			flex: 1
 
 		.files-toolbar
 			display: flex
@@ -136,10 +134,9 @@
 			height: 54px
 			align-items: center
 			padding: 4px 4px 0 12px
-			// The line along the curved edge: drawn from the same circle as the mask above,
-			// so it follows the cut exactly and meets the straight top edge cleanly.
-			background: radial-gradient(circle 382px at 50% var(--hero-y), transparent 379.5px, var(--line-hi) 380px, var(--line-hi) 381px, transparent 381.5px) no-repeat, var(--bg2)
-			border-top: 1px solid var(--line-hi)
+			position: relative
+			isolation: isolate
+			background: transparent
 			border-bottom: 1px solid var(--line)
 			flex: none
 			.files-path, .toolbar-right
